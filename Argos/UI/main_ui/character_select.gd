@@ -3,6 +3,7 @@ extends Control
 @export var move_speed := 4000.0
 @export var reveal_interval := 0.15
 var end_pos := Vector2(1070, 7)
+@onready var aicorrupted = Ai.corrupt_ai
 
 @onready var panels_top: Array[Control] = [
 	$Background/PanelBox/CharacterBoxes/TopRow/ChesaButton,
@@ -74,3 +75,7 @@ func _process(delta: float) -> void:
 	if not _reveal_started and $Background/PanelBox.position.y <= end_pos.y:
 		_reveal_started = true
 		_reveal_timer.start()
+
+func _on_button_pressed() -> void:
+	$Background/PanelBox/CharacterBoxes/BottomRow/ISANButton.visible = false
+	$Background/PanelBox/CharacterBoxes/BottomRow/ISANCorrupt.visible = true
