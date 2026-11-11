@@ -287,6 +287,29 @@ offset_bottom = 481.0
 text = "CONTINUE
 "
 
+[node name="NameBar" type="Label" parent="." unique_id=713924932]
+offset_left = 1215.0
+offset_top = 218.0
+offset_right = 1557.0
+offset_bottom = 252.0
+theme_override_font_sizes/font_size = 24
+text = "put your dudes name in here:"
+
+[node name="LineEdit" type="LineEdit" parent="NameBar" unique_id=12404377]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 35.0
+offset_right = 331.0
+offset_bottom = 74.0
+
+[node name="Button" type="Button" parent="NameBar" unique_id=821400512]
+layout_mode = 0
+offset_left = 307.0
+offset_top = 97.0
+offset_right = 350.0
+offset_bottom = 133.0
+text = "Ok"
+
 [connection signal="pressed" from="PlayerPortrait/Body/Body/Bodydown" to="PlayerPortrait" method="_on_bodydown_pressed"]
 [connection signal="pressed" from="PlayerPortrait/Body/Body/Bodyup" to="PlayerPortrait" method="_on_bodyup_pressed"]
 [connection signal="pressed" from="PlayerPortrait/Skin/Skin/Skindown" to="PlayerPortrait" method="_on_skindown_pressed"]

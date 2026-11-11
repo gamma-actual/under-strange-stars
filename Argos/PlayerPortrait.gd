@@ -142,4 +142,4 @@ func _on_save_pressed() -> void:
 
 
 func _on_continue_pressed() -> void:
-	get_tree().change_scene_to_file('res://UI/main_ui/base_ui.tscn')
+	get_tree().change_scene_to_file('res://UI/star_map_ui/star_map.tscn')

@@ -94,6 +94,13 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_pw53x")
 
+[node name="TextEdit" type="TextEdit" parent="." unique_id=1513935215]
+layout_mode = 0
+offset_left = 553.0
+offset_top = 75.0
+offset_right = 724.94275
+offset_bottom = 110.89499
+
 [connection signal="mouse_entered" from="BadgeTabs" to="BadgeTabs" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="BadgeTabs" to="BadgeTabs" method="_on_mouse_exited"]
 [connection signal="pressed" from="BadgeTabs/JournalButton" to="." method="_on_journal_button_pressed"]

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b4d4h518hj8au" path="res://UI/main_ui/character_sheet.gd" id="1_gscus"]
 [ext_resource type="Texture2D" uid="uid://bn2j7tpn1snim" path="res://Characters/Chesa/sprite_test_1.png" id="1_xavr8"]
 
-[node name="Character Sheet" type="Control" unique_id=1337929768]
+[node name="Character Sheet" type="Control"]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 204.0
@@ -13,32 +13,32 @@ offset_bottom = 564.0
 script = ExtResource("1_gscus")
 move_speed = 80.0
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1555267705]
+[node name="PanelContainer" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_right = 746.0
 offset_bottom = 460.0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1025749710]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer" unique_id=1399947405]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer/MarginContainer" unique_id=400239515]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer/MarginContainer"]
 layout_mode = 2
 
-[node name="TextureButton" type="TextureButton" parent="PanelContainer/HBoxContainer/MarginContainer/PanelContainer" unique_id=365057251]
+[node name="TextureButton" type="TextureButton" parent="PanelContainer/HBoxContainer/MarginContainer/PanelContainer"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 texture_normal = ExtResource("1_xavr8")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/HBoxContainer" unique_id=1509190605]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/margin_left = 20
@@ -46,103 +46,103 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer/MarginContainer2" unique_id=511020067]
+[node name="PanelContainer" type="PanelContainer" parent="PanelContainer/HBoxContainer/MarginContainer2"]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer" unique_id=803992323]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer" unique_id=69736375]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=1991116392]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="Name" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1780925004]
+[node name="Name" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 text = "Chesa"
 horizontal_alignment = 1
 
-[node name="RelationsBar" type="ProgressBar" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1584141723]
+[node name="RelationsBar" type="ProgressBar" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 max_value = 5.0
 step = 1.0
 value = 1.0
 
-[node name="LoveButton" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1728897436]
+[node name="LoveButton" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 disabled = true
 text = "<3"
 
-[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=2072290330]
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
-[node name="BigBlurb" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=744098842]
+[node name="BigBlurb" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 size_flags_vertical = 1
 text = "Blurbo about Chesa"
 
-[node name="Perks" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=703871361]
+[node name="Perks" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 text = "Perks
 "
 
-[node name="GridContainer" type="GridContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer" unique_id=233138885]
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 size_flags_vertical = 3
 columns = 4
 
-[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=949813488]
+[node name="Button" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "perk1"
 
-[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=487062457]
+[node name="Label" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 text = "perk1 Blurbo"
 
-[node name="Button2" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=2100335057]
+[node name="Button2" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "perk 2"
 
-[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1479371615]
+[node name="Label2" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 text = "perk 2 Blurbo"
 
-[node name="Button3" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1070504612]
+[node name="Button3" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "perk3"
 
-[node name="Label3" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1733344150]
+[node name="Label3" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 text = "perk3 Blurbo"
 
-[node name="Button4" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=1698382502]
+[node name="Button4" type="Button" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 text = "perk4"
 
-[node name="Label4" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer" unique_id=848262868]
+[node name="Label4" type="Label" parent="PanelContainer/HBoxContainer/MarginContainer2/PanelContainer/MarginContainer/VBoxContainer/GridContainer"]
 layout_mode = 2
 text = "perk4 Blurbo"
 
-[node name="Button" type="Button" parent="." unique_id=1363347651]
+[node name="Button" type="Button" parent="."]
 layout_mode = 0
 offset_left = 726.0
 offset_right = 744.0
@@ -151,7 +151,7 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "X"
 
-[node name="Button2" type="Button" parent="." unique_id=239876513]
+[node name="Button2" type="Button" parent="."]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0

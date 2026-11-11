@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://baarknv7f0vfx"]
+
+[ext_resource type="Script" uid="uid://exn4bmf5u6gl" path="res://chesa_portrait.gd" id="1_705nm"]
+[ext_resource type="Texture2D" uid="uid://cwqc1sbet0pw8" path="res://icon.svg" id="2_n1uq0"]
+
+[node name="ChesaPortrait" type="Node2D" unique_id=1481052899]
+script = ExtResource("1_705nm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1266142536]
+texture = ExtResource("2_n1uq0")

@@ -4,7 +4,8 @@ extends Node
 const first_name = "Chesa"
 const full_name = null
 var level:int = 1
-var relationship:int = 1
+var relationship:int = 5
+var relationship_lvl: int = 1
 var romance_check:bool = false
 var perk_level1:bool = true
 var perk_level3:bool = false
@@ -30,8 +31,10 @@ var exp_tolvl:int = 4
 	#if level >=5:
 		#perk_level5 = true
 
-func level_relationship(): #increase relationship
-	relationship += 1
+func add_relationship(): #increase relationship
+	if relationship >= 10:
+		relationship_lvl = relationship_lvl + 1
+		relationship = 0
 
 func romance(): #change the romance flag, your gf breaks up with you :(
 	if romance_check == false:
@@ -39,3 +42,6 @@ func romance(): #change the romance flag, your gf breaks up with you :(
 		perk_level6 = true
 	elif romance_check == true:
 		romance_check = false
+
+func _process(delta):
+	add_relationship()

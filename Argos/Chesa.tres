@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="SproutyDialogsCharacterData" format=3 uid="uid://dr6m8rj2thuro"]
+
+[ext_resource type="Script" uid="uid://kwoapf8il7ee" path="res://addons/sprouty_dialogs/resources/character_data.gd" id="1_4y7hn"]
+[ext_resource type="Script" uid="uid://ygs6blymsjbh" path="res://addons/sprouty_dialogs/resources/portrait_data.gd" id="1_xyn3w"]
+
+[sub_resource type="Resource" id="Resource_xyn3w"]
+script = ExtResource("1_xyn3w")
+portrait_scene_uid = 767194064212348947
+portrait_scene_path = "res://main_portrait.tscn"
+export_overrides = {
+"portrait_image": {
+"type": 4,
+"value": "res://Characters/Chesa/sprite_test_1.png"
+}
+}
+transform_settings = {
+"ignore_main_transform": true,
+"mirror": false,
+"offset": Vector2(0, 0),
+"rotation": 0.0,
+"scale": Vector2(0.3, 0.3),
+"scale_lock_ratio": true
+}
+typing_sound = {}
+
+[resource]
+script = ExtResource("1_4y7hn")
+key_name = "Chesa"
+display_name = {
+"default": "Chesa",
+"en": ""
+}
+description = "qt3.14 filipino"
+dialog_box_uid = 4276967689372386574
+dialog_box_path = "res://main_dialog_box.tscn"
+portrait_on_dialog_box = true
+default_portrait = "algo"
+main_transform_settings = {
+"mirror": false,
+"offset": Vector2(0, 0),
+"rotation": 0.0,
+"scale": Vector2(0, 0),
+"scale_lock_ratio": true
+}
+portraits = {
+"algo": {
+"data": SubResource("Resource_xyn3w"),
+"index": 0
+}
+}

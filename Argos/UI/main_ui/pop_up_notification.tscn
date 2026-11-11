@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://2wfoio66e2wb"]
 
 [ext_resource type="Texture2D" uid="uid://dagqgn4t3t747" path="res://UI/UI Elements Final/pop up base.png" id="1_2c4wd"]
+[ext_resource type="Script" uid="uid://nssychcql2sh" path="res://UI/main_ui/pop_up_notification.gd" id="1_gjndv"]
 [ext_resource type="PackedScene" uid="uid://dyhpfjorcuxfs" path="res://UI/main_ui/generic_button.tscn" id="2_gjndv"]
 [ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="3_01mx8"]
+[ext_resource type="FontFile" uid="uid://gpf00mrdfkvg" path="res://Abel-Regular.ttf" id="5_01mx8"]
 
-[node name="PopUpNotification" type="Control" unique_id=189315566]
+[node name="PopUpEvent" type="Control" unique_id=189315566]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_gjndv")
 
 [node name="NoticeLabel" type="Label" parent="." unique_id=1136482107]
 layout_mode = 0
@@ -63,3 +66,16 @@ theme = ExtResource("3_01mx8")
 theme_type_variation = &"SerialCodeTheme"
 theme_override_font_sizes/font_size = 27
 text = "6E6F746963656E6F746963"
+
+[node name="TextField" type="RichTextLabel" parent="PopUpBase" unique_id=1344952637]
+layout_mode = 0
+offset_left = 86.24999
+offset_top = 123.749985
+offset_right = 679.99994
+offset_bottom = 863.7499
+theme = ExtResource("3_01mx8")
+theme_override_fonts/normal_font = ExtResource("5_01mx8")
+theme_override_font_sizes/normal_font_size = 30
+text = "What the fuck did you just fucking say about me, you little bitch? I'll have you know I graduated top of my class in the Navy Seals, and I've been involved in numerous secret raids on Al-Quaeda, and I have over 300 confirmed kills. I am trained in gorilla warfare and I'm the top sniper in the entire US armed forces. You are nothing to me but just another target. I will wipe you the fuck out with precision the likes of which has never been seen before on this Earth, mark my fucking words. You think you can get away with saying that shit to me over the Internet? Think again, fucker. As we speak I am contacting my secret network of spies across the USA and your IP is being traced right now so you better prepare for the storm, maggot. The storm that wipes out the pathetic little thing you call your life. You're fucking dead, kid. I can be anywhere, anytime, and I can kill you in over seven hundred ways, and that's just with my bare hands. Not only am I extensively trained in unarmed combat, but I have access to the entire arsenal of the United States Marine Corps and I will use it to its full extent to wipe your miserable ass off the face of the continent, you little shit. If only you could have known what unholy retribution your little \"clever\" comment was about to bring down upon you, maybe you would have held your fucking tongue. But you couldn't, you didn't, and now you're paying the price, you goddamn idiot. I will shit fury all over you and you will drown in it. You're fucking dead, kiddo."
+
+[connection signal="pressed" from="PopUpBase/GenericButton" to="." method="_on_generic_button_pressed"]

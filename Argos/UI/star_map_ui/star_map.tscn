@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://c847xwhcsy6u0" path="res://UI/star_map_ui/star_map.gd" id="1_k81ek"]
 [ext_resource type="Texture2D" uid="uid://hlh144yh620m" path="res://UI/star_map_ui/star_map_placeholder.png" id="2_7iup0"]
 [ext_resource type="Texture2D" uid="uid://c8ogknkhtji8n" path="res://Main Menu/start_screen_mockup_5.png" id="3_7is1y"]
+[ext_resource type="Script" uid="uid://1mxdpoyob13n" path="res://addons/sprouty_dialogs/nodes/dialog_player.gd" id="4_0wsbt"]
+[ext_resource type="PackedScene" uid="uid://cj7iebuw3gxyi" path="res://UI/main_ui/player_badge.tscn" id="4_xlt1p"]
+[ext_resource type="Resource" uid="uid://p8b7hr2e1uh1" path="res://Sprouty.tres" id="5_xlt1p"]
 
 [node name="Node" type="Node2D" unique_id=252656869]
 script = ExtResource("1_k81ek")
@@ -17,62 +20,89 @@ scale = Vector2(0.15, 0.15)
 texture = ExtResource("3_7is1y")
 flip_h = true
 
+[node name="PlayerBadge" parent="." unique_id=104050344 instance=ExtResource("4_xlt1p")]
+
+[node name="DialogPlayer" type="Node" parent="." unique_id=2016776036]
+script = ExtResource("4_0wsbt")
+_dialog_data_uid = 1121075378010454664
+_dialog_file_name = "Sprouty"
+_dialog_data = ExtResource("5_xlt1p")
+_start_id = "START"
+_play_on_ready = false
+_destroy_on_end = false
+_print_debug = false
+metadata/_custom_type_script = "uid://1mxdpoyob13n"
+
 [node name="Repair" type="Button" parent="." unique_id=953604017]
-offset_left = 272.0
-offset_top = 219.0
-offset_right = 331.0
-offset_bottom = 250.0
+offset_left = 51.0
+offset_top = 780.0
+offset_right = 110.0
+offset_bottom = 811.0
 text = "Repair"
 
-[node name="TextBox" type="RichTextLabel" parent="." unique_id=286625150]
-offset_left = 622.0
-offset_top = 901.0
-offset_right = 1231.0
-offset_bottom = 1009.0
-text = "Some Text goes here
-"
-
 [node name="Label" type="Label" parent="." unique_id=761894755]
-offset_left = 132.0
-offset_top = 103.0
-offset_right = 198.0
-offset_bottom = 126.0
+offset_left = 23.0
+offset_top = 602.0
+offset_right = 155.0
+offset_bottom = 647.0
+theme_override_font_sizes/font_size = 32
 text = "SHIP HP:"
 
 [node name="Label2" type="Label" parent="." unique_id=1368593481]
-offset_left = 208.0
-offset_top = 104.0
-offset_right = 274.0
-offset_bottom = 127.0
+offset_left = 161.0
+offset_top = 600.0
+offset_right = 300.0
+offset_bottom = 645.0
+theme_override_font_sizes/font_size = 32
 text = "(ship_hp)"
 
 [node name="Label3" type="Label" parent="." unique_id=1701285722]
-offset_left = 329.0
-offset_top = 107.0
-offset_right = 395.0
-offset_bottom = 130.0
-text = "Resources:"
+offset_left = 14.0
+offset_top = 641.0
+offset_right = 181.0
+offset_bottom = 686.0
+theme_override_font_sizes/font_size = 32
+text = "Supplies:"
 
 [node name="Label4" type="Label" parent="." unique_id=1779582802]
-offset_left = 420.0
-offset_top = 108.0
-offset_right = 490.0
-offset_bottom = 131.0
+offset_left = 155.0
+offset_top = 642.0
+offset_right = 303.0
+offset_bottom = 687.0
+theme_override_font_sizes/font_size = 32
 text = "(supplies)"
 
 [node name="Label5" type="Label" parent="." unique_id=490732853]
-offset_left = 528.0
-offset_top = 111.0
-offset_right = 612.0
-offset_bottom = 134.0
+offset_left = 18.0
+offset_top = 678.0
+offset_right = 136.0
+offset_bottom = 723.0
+theme_override_font_sizes/font_size = 32
 text = "Morale:"
 
 [node name="Label6" type="Label" parent="." unique_id=1074974773]
-offset_left = 605.0
-offset_top = 112.0
-offset_right = 680.0
-offset_bottom = 135.0
+offset_left = 148.0
+offset_top = 678.0
+offset_right = 278.0
+offset_bottom = 723.0
+theme_override_font_sizes/font_size = 32
 text = "(morale)"
+
+[node name="Label7" type="Label" parent="." unique_id=58376437]
+offset_left = 22.0
+offset_top = 713.0
+offset_right = 192.0
+offset_bottom = 758.0
+theme_override_font_sizes/font_size = 32
+text = "chesa love:"
+
+[node name="Label8" type="Label" parent="." unique_id=783689014]
+offset_left = 205.0
+offset_top = 712.0
+offset_right = 375.0
+offset_bottom = 757.0
+theme_override_font_sizes/font_size = 32
+text = "(lvl)"
 
 [node name="Start" type="Node2D" parent="." unique_id=1504784720]
 position = Vector2(383, 928)
@@ -88,6 +118,7 @@ position = Vector2(749, 987)
 [node name="Event1Button" type="Button" parent="Event1" unique_id=546372767]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event1
 "
 
@@ -97,6 +128,7 @@ position = Vector2(446, 730)
 [node name="Event21Button" type="Button" parent="Event21" unique_id=120218827]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event2.1"
 
 [node name="Event22" type="Node2D" parent="." unique_id=734088485]
@@ -106,6 +138,7 @@ position = Vector2(920, 814)
 offset_top = -2.0
 offset_right = 75.0
 offset_bottom = 29.0
+disabled = true
 text = "event2.2
 "
 
@@ -115,6 +148,7 @@ position = Vector2(326, 490)
 [node name="Event31Button" type="Button" parent="Event31" unique_id=1815004035]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event3.1
 "
 
@@ -124,6 +158,7 @@ position = Vector2(590, 633)
 [node name="Event32Button" type="Button" parent="Event32" unique_id=922429094]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event3.2
 
 "
@@ -134,6 +169,7 @@ position = Vector2(962, 599)
 [node name="Event33Button" type="Button" parent="Event33" unique_id=1470573826]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event3.3
 
 "
@@ -144,6 +180,7 @@ position = Vector2(1188, 650)
 [node name="Event34Button" type="Button" parent="Event34" unique_id=728604310]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event3.4
 "
 
@@ -153,6 +190,7 @@ position = Vector2(175, 428)
 [node name="Event41Button" type="Button" parent="Event41" unique_id=1078532975]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event4.1
 "
 
@@ -162,6 +200,7 @@ position = Vector2(525, 588)
 [node name="Event42Button" type="Button" parent="Event42" unique_id=1895973166]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event4.2
 "
 
@@ -171,6 +210,7 @@ position = Vector2(890, 528)
 [node name="Event43Button" type="Button" parent="Event43" unique_id=1776782537]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event4.3
 "
 
@@ -180,6 +220,7 @@ position = Vector2(1071, 518)
 [node name="Event44Button" type="Button" parent="Event44" unique_id=2005386158]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event4.4
 "
 
@@ -189,6 +230,7 @@ position = Vector2(270, 292)
 [node name="Event51Button" type="Button" parent="Event51" unique_id=935458495]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event5.1
 "
 
@@ -198,6 +240,7 @@ position = Vector2(1074, 334)
 [node name="Event52Button" type="Button" parent="Event52" unique_id=1605579770]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event5.2
 "
 
@@ -207,6 +250,7 @@ position = Vector2(467, 271)
 [node name="Event61Button" type="Button" parent="Event61" unique_id=1833926111]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event6.1
 "
 
@@ -217,6 +261,7 @@ position = Vector2(935, 277)
 offset_top = 4.0
 offset_right = 75.0
 offset_bottom = 35.0
+disabled = true
 text = "event6.2
 "
 
@@ -226,7 +271,18 @@ position = Vector2(756, 158)
 [node name="Event7Button" type="Button" parent="Event7" unique_id=1160976560]
 offset_right = 65.0
 offset_bottom = 31.0
+disabled = true
 text = "event7
+"
+
+[node name="Label9" type="Label" parent="." unique_id=22993537]
+visible = false
+offset_left = 6.0
+offset_top = 306.0
+offset_right = 1902.0
+offset_bottom = 1271.0
+theme_override_font_sizes/font_size = 352
+text = "IT'S JOEVER
 "
 
 [connection signal="pressed" from="Repair" to="." method="_on_repair_pressed"]

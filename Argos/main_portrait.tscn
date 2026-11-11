@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://k6vtryme13el"]
+
+[ext_resource type="Script" uid="uid://7ogxq4v4iv16" path="res://main_portrait.gd" id="1_svetf"]
+
+[node name="MainPortrait" type="Node2D" unique_id=1107634257]
+script = ExtResource("1_svetf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1887451942]

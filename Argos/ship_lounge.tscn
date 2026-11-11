@@ -32,6 +32,7 @@ _data = {
 }
 
 [node name="ShipLounge" type="Node2D" unique_id=1271741742]
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_at6gd")
 
 [node name="Button" type="Button" parent="." unique_id=1052115847]
@@ -42,7 +43,6 @@ offset_bottom = 1442.0
 icon = SubResource("CompressedTexture2D_bmhya")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1228999082]
-root_node = NodePath("")
 libraries/ = SubResource("AnimationLibrary_sx4wa")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1795395389]

@@ -1,0 +1,105 @@
+[gd_resource type="Resource" script_class="SproutyDialogsDialogueData" format=3 uid="uid://jrpbk6287m47"]
+
+[ext_resource type="Script" uid="uid://cbjdca3iwlx36" path="res://addons/sprouty_dialogs/resources/dialogue_data.gd" id="1_10i26"]
+
+[resource]
+script = ExtResource("1_10i26")
+graph_data = {
+"FILLER": {
+"dialogue_node_1": {
+"char_expand": true,
+"character": "Chesa",
+"dialog_key": "FILLER_DIALOG_1",
+"node_index": 1,
+"node_type": "dialogue_node",
+"offset": Vector2(520, 20),
+"portrait": "algo",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["wait_node_1"]
+},
+"dialogue_node_2": {
+"char_expand": true,
+"character": "Chesa",
+"dialog_key": "FILLER_DIALOG_2",
+"node_index": 2,
+"node_type": "dialogue_node",
+"offset": Vector2(1160, -20),
+"portrait": "algo",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["wait_node_2"]
+},
+"dialogue_node_3": {
+"char_expand": true,
+"character": "Chesa",
+"dialog_key": "FILLER_DIALOG_3",
+"node_index": 3,
+"node_type": "dialogue_node",
+"offset": Vector2(1860, 40),
+"portrait": "algo",
+"size": Vector2(250, 439),
+"to_dialog": "",
+"to_node": ["wait_node_3"]
+},
+"start_node_1": {
+"node_index": 1,
+"node_type": "start_node",
+"offset": Vector2(160, 189),
+"size": Vector2(191, 46),
+"start_id": "FILLER",
+"to_dialog": "",
+"to_node": ["dialogue_node_1"]
+},
+"wait_node_1": {
+"close_dialog": false,
+"node_index": 1,
+"node_type": "wait_node",
+"offset": Vector2(860, 100),
+"size": Vector2(222, 131),
+"to_dialog": "",
+"to_node": ["dialogue_node_2"],
+"wait_time": 10.0
+},
+"wait_node_2": {
+"close_dialog": false,
+"node_index": 2,
+"node_type": "wait_node",
+"offset": Vector2(1548, 202),
+"size": Vector2(222, 131),
+"to_dialog": "",
+"to_node": ["dialogue_node_3"],
+"wait_time": 10.0
+},
+"wait_node_3": {
+"close_dialog": false,
+"node_index": 3,
+"node_type": "wait_node",
+"offset": Vector2(1220, 720),
+"size": Vector2(222, 131),
+"to_dialog": "",
+"to_node": ["dialogue_node_1"],
+"wait_time": 10.0
+}
+}
+}
+dialogs = {
+"FILLER_DIALOG_1": {
+"default": "So... what are we doing Captain?",
+"en": ""
+},
+"FILLER_DIALOG_2": {
+"default": "Are we.... waiting for something?",
+"en": ""
+},
+"FILLER_DIALOG_3": {
+"default": "Oh god what is that? 
+oh never mind just a smudge on the screen ",
+"en": ""
+}
+}
+characters = {
+"FILLER": {
+"Chesa": 8417256546466403752
+}
+}
