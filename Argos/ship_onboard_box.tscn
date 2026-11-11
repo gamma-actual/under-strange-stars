@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://cx8jiomcgugy2"]
+
+[ext_resource type="Texture2D" uid="uid://drb5gmeeako6g" path="res://UI/UI Elements Final/ship onboard box.png" id="1_qmput"]
+[ext_resource type="Texture2D" uid="uid://bohm71k18gj3y" path="res://UI/UI Elements Final/character_panels_tiny/chesa_panel_tiny.png" id="2_bkw30"]
+[ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="2_rql75"]
+[ext_resource type="Texture2D" uid="uid://bvmypl4epxawm" path="res://UI/UI Elements Final/character_panels_tiny/seb_panel_tiny.png" id="3_rql75"]
+[ext_resource type="Texture2D" uid="uid://cy8ad6021256k" path="res://UI/UI Elements Final/character_panels_tiny/cordie_panel_tiny.png" id="4_kppbh"]
+[ext_resource type="Texture2D" uid="uid://bu4btjx00ugda" path="res://UI/UI Elements Final/character_panels_tiny/giulia_panel_tiny.png" id="5_qb3a3"]
+[ext_resource type="Texture2D" uid="uid://bp6tcuthyprc8" path="res://UI/UI Elements Final/character_panels_tiny/grisha_panel_tiny.png" id="6_472lq"]
+[ext_resource type="Texture2D" uid="uid://cp1o86at37vke" path="res://UI/UI Elements Final/character_panels_tiny/abby_panel_tiny.png" id="7_j1v10"]
+[ext_resource type="Texture2D" uid="uid://dr5k63cn5xvn" path="res://UI/UI Elements Final/character_panels_tiny/flor_panel_tiny.png" id="8_u78i8"]
+[ext_resource type="Texture2D" uid="uid://b5oynqwtx6pbr" path="res://UI/UI Elements Final/character_panels_tiny/makoa_panel_tiny.png" id="9_vjq80"]
+[ext_resource type="Texture2D" uid="uid://bw8f11axrigvu" path="res://UI/UI Elements Final/character_panels_tiny/mateo_panel_tiny.png" id="10_hqcnq"]
+[ext_resource type="Texture2D" uid="uid://bk5d7daf8qw1s" path="res://UI/UI Elements Final/character_panels_tiny/isan_m_panel_tiny.png" id="11_r6m3i"]
+[ext_resource type="Texture2D" uid="uid://roqj6yfg22tk" path="res://UI/UI Elements Final/character_panels_tiny/isan_f_panel_tiny.png" id="12_ewhno"]
+
+[node name="ShipOnboardBox" type="Control" unique_id=1456804661]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OnboardBox" type="TextureRect" parent="." unique_id=756248080]
+layout_mode = 0
+offset_top = 49.0
+offset_right = 442.0
+offset_bottom = 263.00006
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_qmput")
+
+[node name="OnBoardLabel" type="Label" parent="OnboardBox" unique_id=1591320346]
+layout_mode = 0
+offset_left = 34.25
+offset_top = -45.17
+offset_right = 449.25
+offset_bottom = 24.830002
+theme = ExtResource("2_rql75")
+theme_type_variation = &"MenuTitles"
+theme_override_font_sizes/font_size = 55
+text = "on board"
+
+[node name="PanelBox" type="HBoxContainer" parent="OnboardBox" unique_id=1808373105]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16700001
+anchor_top = 0.416
+anchor_right = 0.16700001
+anchor_bottom = 0.416
+offset_left = -33.394005
+offset_top = -58.019005
+offset_right = 758.60596
+offset_bottom = 119.981
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="ChesaMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=1281007092]
+layout_mode = 2
+texture = ExtResource("2_bkw30")
+
+[node name="SebMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=1916848500]
+layout_mode = 2
+texture = ExtResource("3_rql75")
+
+[node name="CordieMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=38132710]
+layout_mode = 2
+texture = ExtResource("4_kppbh")
+
+[node name="GiuliaMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=1158386476]
+layout_mode = 2
+texture = ExtResource("5_qb3a3")
+
+[node name="GrishaMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=533828669]
+layout_mode = 2
+texture = ExtResource("6_472lq")
+
+[node name="AbbyMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=583740405]
+layout_mode = 2
+texture = ExtResource("7_j1v10")
+
+[node name="FlorMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=2054464488]
+layout_mode = 2
+texture = ExtResource("8_u78i8")
+
+[node name="MakoaMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=2131047518]
+layout_mode = 2
+texture = ExtResource("9_vjq80")
+
+[node name="MateoMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=1351327143]
+layout_mode = 2
+texture = ExtResource("10_hqcnq")
+
+[node name="MISANMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=1653613841]
+layout_mode = 2
+texture = ExtResource("11_r6m3i")
+
+[node name="FISANMiniPanel" type="TextureRect" parent="OnboardBox/PanelBox" unique_id=456605152]
+layout_mode = 2
+texture = ExtResource("12_ewhno")
