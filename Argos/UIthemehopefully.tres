@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://boi3jnrv7et08"]
 
-[ext_resource type="FontFile" uid="uid://27nf3pwrkfgx" path="res://Abel-Regular.ttf" id="1_5xycx"]
-[ext_resource type="FontFile" uid="uid://bfavhpqn1vjhq" path="res://MajorMonoDisplay-Regular.ttf" id="2_5xycx"]
+[ext_resource type="FontFile" uid="uid://gpf00mrdfkvg" path="res://Abel-Regular.ttf" id="1_5xycx"]
+[ext_resource type="FontFile" uid="uid://b6d81h2cu1jxk" path="res://Blissful Thinking.otf" id="2_5xycx"]
 
 [resource]
 ButtonLabels/base_type = &"Label"

@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://cr8gb11ttlrff"]
+
+[ext_resource type="Texture2D" uid="uid://cm2hmuujuowsr" path="res://UI/UI Elements Final/character_creation_base.png" id="1_w5c8v"]
+[ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="2_mqqgk"]
+[ext_resource type="Texture2D" uid="uid://c42x1itl5650" path="res://UI/UI Elements Final/world_grid_icon.png" id="3_t4wkf"]
+[ext_resource type="Texture2D" uid="uid://1afuxp4om34v" path="res://UI/UI Elements Final/text_box.png" id="4_t4wkf"]
+[ext_resource type="Texture2D" uid="uid://dnm0uswgraqby" path="res://UI/UI Elements Final/side_scroll_button.png" id="5_j50lp"]
+
+[node name="Control" type="Control" unique_id=975236809]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CharacterCreationBase" type="TextureRect" parent="." unique_id=838952623]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -710.0
+offset_top = -540.0
+offset_right = 1148.0
+offset_bottom = 884.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_w5c8v")
+
+[node name="UserLoginLabel" type="Label" parent="CharacterCreationBase" unique_id=1769412358]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -619.6666
+offset_top = 126.6667
+offset_right = -140.66663
+offset_bottom = 231.66672
+grow_horizontal = 2
+scale = Vector2(1.035, 1.035)
+theme = ExtResource("2_mqqgk")
+theme_type_variation = &"MenuTitles"
+theme_override_font_sizes/font_size = 100
+text = "USER LOGIN"
+
+[node name="CredentialPromptLabel" type="Label" parent="CharacterCreationBase/UserLoginLabel" unique_id=2059507808]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -278.16663
+offset_top = 86.66667
+offset_right = 280.50012
+offset_bottom = 150.66666
+grow_horizontal = 2
+theme = ExtResource("2_mqqgk")
+theme_type_variation = &"ButtonLabels"
+theme_override_colors/font_color = Color(1, 0.7176471, 0.105882354, 1)
+theme_override_font_sizes/font_size = 46
+text = "Please select login credentials."
+
+[node name="GridIcon1" type="TextureRect" parent="CharacterCreationBase/UserLoginLabel" unique_id=1679538147]
+layout_mode = 0
+offset_left = -106.66669
+offset_top = 6.666664
+offset_right = 162.33331
+offset_bottom = 280.66666
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_t4wkf")
+
+[node name="GridIcon2" type="TextureRect" parent="CharacterCreationBase/UserLoginLabel" unique_id=1806130520]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 10.666672
+offset_right = 769.0
+offset_bottom = 284.6667
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_t4wkf")
+
+[node name="NameInputBox" type="TextureRect" parent="CharacterCreationBase" unique_id=2030712696]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 67.0
+offset_top = -584.0
+offset_right = 687.0
+offset_bottom = -522.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_t4wkf")
+
+[node name="PronounInputBox" type="TextureRect" parent="CharacterCreationBase" unique_id=800597652]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 67.0
+offset_top = -503.99997
+offset_right = 687.0
+offset_bottom = -441.99997
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_t4wkf")
+
+[node name="LeftScrollButton" type="TextureButton" parent="CharacterCreationBase/PronounInputBox" unique_id=1609802681]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("5_j50lp")
+texture_pressed = ExtResource("5_j50lp")
+texture_hover = ExtResource("5_j50lp")
+
+[node name="RightScrollButton" type="TextureButton" parent="CharacterCreationBase/PronounInputBox" unique_id=1119187051]
+layout_mode = 0
+offset_left = 557.3334
+offset_right = 619.3334
+offset_bottom = 62.0
+texture_normal = ExtResource("5_j50lp")
+texture_pressed = ExtResource("5_j50lp")
+texture_hover = ExtResource("5_j50lp")
+flip_h = true

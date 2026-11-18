@@ -39,7 +39,7 @@ offset_bottom = 24.830002
 theme = ExtResource("2_rql75")
 theme_type_variation = &"MenuTitles"
 theme_override_font_sizes/font_size = 55
-text = "on board"
+text = "On Board"
 
 [node name="PanelBox" type="HBoxContainer" parent="OnboardBox" unique_id=1808373105]
 layout_mode = 1
