@@ -87,7 +87,6 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="ChesaButton" type="TextureRect" parent="Background/PanelBox/CharacterBoxes/TopRow" unique_id=1759096920]
-visible = false
 layout_mode = 2
 texture = ExtResource("2_t8hob")
 
@@ -106,7 +105,6 @@ ignore_texture_size = true
 stretch_mode = 0
 
 [node name="SebastienButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/TopRow" unique_id=58392832]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("9_8fai7")
 texture_pressed = ExtResource("10_joqcp")
@@ -114,7 +112,6 @@ texture_hover = ExtResource("11_trd1k")
 texture_disabled = ExtResource("12_ta0ry")
 
 [node name="CordieButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/TopRow" unique_id=84888703]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("13_au6li")
 texture_pressed = ExtResource("14_qfl82")
@@ -122,7 +119,6 @@ texture_hover = ExtResource("15_0txbm")
 texture_disabled = ExtResource("16_82uj6")
 
 [node name="GiuliaButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/TopRow" unique_id=901128856]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("17_gjrvh")
 texture_pressed = ExtResource("18_bkt8l")
@@ -130,7 +126,6 @@ texture_hover = ExtResource("19_lmfib")
 texture_disabled = ExtResource("20_167hk")
 
 [node name="GrigoryButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/TopRow" unique_id=107461716]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("21_xtkxw")
 texture_pressed = ExtResource("22_ro7wo")
@@ -141,7 +136,6 @@ texture_disabled = ExtResource("24_05jr0")
 layout_mode = 2
 
 [node name="AbbyButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/BottomRow" unique_id=260090925]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("25_d3bmi")
 texture_pressed = ExtResource("26_v42fq")
@@ -149,7 +143,6 @@ texture_hover = ExtResource("27_cji3j")
 texture_disabled = ExtResource("28_bm0ru")
 
 [node name="FlorButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/BottomRow" unique_id=589914186]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("29_ru8uf")
 texture_pressed = ExtResource("30_npb7h")
@@ -157,7 +150,6 @@ texture_hover = ExtResource("31_h4sog")
 texture_disabled = ExtResource("32_f1ows")
 
 [node name="MakoaButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/BottomRow" unique_id=1081164069]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("33_1dx6p")
 texture_pressed = ExtResource("34_isssh")
@@ -165,7 +157,6 @@ texture_hover = ExtResource("35_7snqt")
 texture_disabled = ExtResource("36_8n458")
 
 [node name="MateoButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/BottomRow" unique_id=848497469]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("37_2tjiu")
 texture_pressed = ExtResource("38_7kob0")
@@ -173,7 +164,6 @@ texture_hover = ExtResource("39_dtpxq")
 texture_disabled = ExtResource("40_2txjm")
 
 [node name="ISANButton" type="TextureButton" parent="Background/PanelBox/CharacterBoxes/BottomRow" unique_id=1684024600]
-visible = false
 layout_mode = 2
 texture_normal = ExtResource("41_2iy46")
 texture_pressed = ExtResource("42_78g2m")

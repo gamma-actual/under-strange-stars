@@ -21,25 +21,24 @@ script = ExtResource("1_gjndv")
 
 [node name="NoticeLabel" type="Label" parent="." unique_id=1136482107]
 layout_mode = 0
-offset_left = 817.0
-offset_top = 94.0
-offset_right = 1128.0
-offset_bottom = 164.0
+offset_left = 868.0
+offset_top = 89.0
+offset_right = 1095.0
+offset_bottom = 163.0
 theme = ExtResource("3_01mx8")
 theme_type_variation = &"MenuTitles"
-theme_override_font_sizes/font_size = 60
-text = "NOTICE!"
+text = "Notice!"
 
 [node name="ItemObtainedLabel" type="Label" parent="." unique_id=1486175936]
 visible = false
 layout_mode = 0
-offset_left = 761.0
-offset_top = 110.0
-offset_right = 1176.0
-offset_bottom = 154.0
+offset_left = 765.0
+offset_top = 91.0
+offset_right = 1170.0
+offset_bottom = 165.0
 theme = ExtResource("3_01mx8")
 theme_type_variation = &"MenuTitles"
-theme_override_font_sizes/font_size = 43
+theme_override_font_sizes/font_size = 68
 text = "Item Obtained"
 
 [node name="PopUpBase" type="TextureRect" parent="." unique_id=612620179]

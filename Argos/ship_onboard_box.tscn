@@ -32,10 +32,10 @@ texture = ExtResource("1_qmput")
 
 [node name="OnBoardLabel" type="Label" parent="OnboardBox" unique_id=1591320346]
 layout_mode = 0
-offset_left = 34.25
-offset_top = -45.17
-offset_right = 449.25
-offset_bottom = 24.830002
+offset_left = 38.250004
+offset_top = -42.503326
+offset_right = 453.25
+offset_bottom = 27.496674
 theme = ExtResource("2_rql75")
 theme_type_variation = &"MenuTitles"
 theme_override_font_sizes/font_size = 55
