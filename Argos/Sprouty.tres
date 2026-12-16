@@ -759,18 +759,22 @@ graph_data = {
 }
 dialogs = {
 "EVENT1_DIALOG_4": {
+"": "",
 "default": "Captain... it seems a large asteroid has hit the matter compressor... we've taken substantial hull damage.",
 "en": ""
 },
 "EVENT1_DIALOG_5": {
+"": "",
 "default": "Nothing's the matter Captain ...  let's push onward.",
 "en": ""
 },
 "EVENT1_DIALOG_6": {
+"": "",
 "default": "God Help us all",
 "en": ""
 },
 "EVENT1_DIALOG_7": {
+"": "",
 "default": "Very well Captain",
 "en": ""
 },
@@ -784,18 +788,22 @@ dialogs = {
 "default": "What's the matter compressor?"
 },
 "EVENT21_DIALOG_10": {
+"": "",
 "default": "*chuckles awkwardly* right uhhh... good luck captain",
 "en": ""
 },
 "EVENT21_DIALOG_11": {
+"": "",
 "default": "Good Job Captain, these supplies will be invaluable, in our quest to get that Kpop Boy Sauce",
 "en": ""
 },
 "EVENT21_DIALOG_8": {
+"": "",
 "default": "Captain, there's a refuelling station up ahead we can stock up on supplies, but there seems to be some crackheads holding knives in the parkinglot...",
 "en": ""
 },
 "EVENT21_DIALOG_9": {
+"": "",
 "default": "I HAVE THE SUPPLIES DRIVE CAPTAIN GOGOGOGO, THEYRE RIGHT BEHIND ME!",
 "en": ""
 },
@@ -812,14 +820,17 @@ dialogs = {
 "default": "Hmmm We'll resupply somewhere Else"
 },
 "EVENT31_DIALOG_12": {
+"": "",
 "default": "Alien Parasites have attached themselves to the hull captain, removing them will damage the ship, but if we do nothing they will eat 1d100 supplies per turn!",
 "en": ""
 },
 "EVENT31_DIALOG_13": {
+"": "",
 "default": "The Parasites have been purged Captain.",
 "en": ""
 },
 "EVENT31_DIALOG_14": {
+"": "",
 "default": "The Parasites have eaten through all our supplies captain..",
 "en": ""
 },
@@ -830,10 +841,12 @@ dialogs = {
 "default": "Pfft supplies are for suckers"
 },
 "EVENT41_DIALOG_15": {
+"": "",
 "default": "There seems to be an ICE checkpoint up ahead captain, I uhhh left my green card in my other space suit captain..",
 "en": ""
 },
 "EVENT41_DIALOG_16": {
+"": "",
 "default": "Good Job Captain, i didnt think we were gnna make it through that one!",
 "en": ""
 },
@@ -847,18 +860,22 @@ dialogs = {
 "default": "Don't worry Chesa im white I'll talk to them"
 },
 "EVENT51_DIALOG_17": {
+"": "",
 "default": "We did it Captain I can see the glorious golden Double arch of micky D's, wait, it can't be it's CLOSED, FUCK!",
 "en": ""
 },
 "START_DIALOG_1": {
+"": "",
 "default": "Captain there's an urgent matter that needs your attention, theyre having a sale on the McDonalds ten piece Mcnugget with Kpop boy Special sauce on the other side of this system, we have to get there before they run out!",
 "en": ""
 },
 "START_DIALOG_2": {
+"": "",
 "default": "Thank you captain I knew you would understand.",
 "en": ""
 },
 "START_DIALOG_3": {
+"": "",
 "default": "I... I understand Captain...",
 "en": ""
 },

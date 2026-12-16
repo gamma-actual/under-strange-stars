@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bvpepgawmh8u4"]
 
+[ext_resource type="Texture2D" uid="uid://c42x1itl5650" path="res://UI/UI Elements Final/world_grid_icon.png" id="1_4vqcw"]
 [ext_resource type="Texture2D" uid="uid://centacfg2a3h5" path="res://UI/UI Elements Final/codex base.png" id="1_nrl67"]
 [ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="2_e4wm4"]
 [ext_resource type="Texture2D" uid="uid://bg6p400b0kf01" path="res://UI/UI Elements Final/codex button normal.png" id="2_y2vtk"]
@@ -14,37 +15,129 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="GridIcon1" type="TextureRect" parent="." unique_id=1080758773]
+layout_mode = 0
+offset_left = 1841.0001
+offset_top = 46.999985
+offset_right = 2110.0005
+offset_bottom = 321.0
+scale = Vector2(0.205, 0.205)
+texture = ExtResource("1_4vqcw")
+
 [node name="CodexBase" type="TextureRect" parent="." unique_id=1523814587]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(0.75, 0.75)
+theme = ExtResource("2_e4wm4")
 texture = ExtResource("1_nrl67")
 
-[node name="VScrollBar" type="VScrollBar" parent="CodexBase" unique_id=359561159]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 58.666702
-offset_top = -541.3334
-offset_right = 653.3333
-offset_bottom = -373.33334
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CodexBase/VScrollBar" unique_id=320855831]
+[node name="ScrollContainer" type="ScrollContainer" parent="CodexBase" unique_id=2083309913]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 50.666668
+offset_top = 176.0
+offset_right = 657.33344
+offset_bottom = 1265.3334
 
-[node name="TextureButton" type="TextureButton" parent="CodexBase/VScrollBar/VBoxContainer" unique_id=1413129621]
+[node name="VBoxContainer" type="VBoxContainer" parent="CodexBase/ScrollContainer" unique_id=320855831]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_e4wm4")
+theme_override_constants/separation = 11
+
+[node name="TextureButton" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1413129621]
 layout_mode = 2
 texture_normal = ExtResource("2_y2vtk")
 texture_pressed = ExtResource("3_4vqcw")
 texture_hover = ExtResource("4_j8f5t")
 stretch_mode = 3
 
-[node name="TextureButton2" type="TextureButton" parent="CodexBase/VScrollBar/VBoxContainer" unique_id=747994186]
+[node name="TextureButton14" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1836181403]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton13" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=107411610]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton6" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=2063464724]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton7" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=263850016]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton8" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1416827001]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton9" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=2037826933]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton10" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1209125938]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton11" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1715242005]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton12" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=382957329]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton5" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1831163851]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton4" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1517291409]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton3" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=1333705837]
+layout_mode = 2
+texture_normal = ExtResource("2_y2vtk")
+texture_pressed = ExtResource("3_4vqcw")
+texture_hover = ExtResource("4_j8f5t")
+stretch_mode = 3
+
+[node name="TextureButton2" type="TextureButton" parent="CodexBase/ScrollContainer/VBoxContainer" unique_id=747994186]
 layout_mode = 2
 texture_normal = ExtResource("2_y2vtk")
 texture_pressed = ExtResource("3_4vqcw")
@@ -60,3 +153,28 @@ offset_bottom = 76.0
 theme = ExtResource("2_e4wm4")
 theme_type_variation = &"MenuTitles"
 text = "Codex"
+
+[node name="ArticleText" type="RichTextLabel" parent="." unique_id=43791323]
+layout_mode = 0
+offset_left = 578.0
+offset_top = 207.0
+offset_right = 1738.0
+offset_bottom = 906.0
+theme = ExtResource("2_e4wm4")
+theme_type_variation = &"TextBoxes"
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
+
+[node name="PageTitleLabel" type="Label" parent="." unique_id=1445155076]
+layout_mode = 0
+offset_left = 578.0
+offset_top = 108.0
+offset_right = 862.0
+offset_bottom = 182.0
+theme = ExtResource("2_e4wm4")
+theme_type_variation = &"MenuTitles"
+text = "Page Title"

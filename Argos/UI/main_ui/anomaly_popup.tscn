@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://ctk06erhmietd"]
+
+[ext_resource type="Texture2D" uid="uid://vdlwy57u8sph" path="res://UI/UI Elements Final/anomaly_popup_with_title.png" id="1_2365r"]
+[ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="2_w33ap"]
+[ext_resource type="PackedScene" uid="uid://dyhpfjorcuxfs" path="res://UI/main_ui/generic_button.tscn" id="3_w33ap"]
+
+[node name="Control" type="Control" unique_id=1206956155]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnomalyPopUpBase" type="TextureRect" parent="." unique_id=1391630791]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 220.0
+offset_right = 1713.0
+offset_bottom = 1142.0
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_2365r")
+
+[node name="SplashArt" type="TextureRect" parent="AnomalyPopUpBase" unique_id=1234256813]
+layout_mode = 0
+offset_left = 38.666656
+offset_top = 124.0
+offset_right = 1513.3334
+offset_bottom = 641.3334
+
+[node name="DescriptionOfPlanet" type="RichTextLabel" parent="AnomalyPopUpBase" unique_id=328614396]
+layout_mode = 0
+offset_left = 42.666656
+offset_top = 652.0
+offset_right = 1521.3334
+offset_bottom = 886.6666
+theme = ExtResource("2_w33ap")
+theme_type_variation = &"TextBoxes"
+text = "A short blurb about the planet that then goes into the codex. Or a description of the anomaly. \"Some gas canisters.\""
+
+[node name="SplashArtNoDescription" type="TextureRect" parent="AnomalyPopUpBase" unique_id=1438465397]
+visible = false
+layout_mode = 0
+offset_left = 38.666656
+offset_top = 124.0
+offset_right = 1513.3334
+offset_bottom = 877.3334
+
+[node name="GenericButton" parent="." unique_id=1424978289 instance=ExtResource("3_w33ap")]
+layout_mode = 0
+offset_left = 604.0
+offset_top = 920.00006
+offset_right = 964.0
+offset_bottom = 1006.00006
+scale = Vector2(0.75, 0.75)
+label_text = "CLOSE"
+
+[node name="AnomalyName" type="Label" parent="." unique_id=1897450214]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 228.0
+offset_right = 603.0
+offset_bottom = 292.0
+theme = ExtResource("2_w33ap")
+theme_type_variation = &"MenuTitles"
+theme_override_font_sizes/font_size = 60
+text = "Anomaly Name"

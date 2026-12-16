@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dilokhv408vw4"
-path="res://.godot/imported/ship_select_button_hover.png-644046e82a403bd6f6c9bc26a0d18878.ctex"
+uid="uid://duq21eg7egmfp"
+path="res://.godot/imported/ship select button on click.png-df5561e5da85df08041740007658d77f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UI/UI Elements Final/ship_select_button_hover.png"
-dest_files=["res://.godot/imported/ship_select_button_hover.png-644046e82a403bd6f6c9bc26a0d18878.ctex"]
+source_file="res://UI/UI Elements Final/ship select button on click.png"
+dest_files=["res://.godot/imported/ship select button on click.png-df5561e5da85df08041740007658d77f.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

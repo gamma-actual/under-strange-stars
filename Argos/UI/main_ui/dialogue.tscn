@@ -5,8 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://dfyv6jk1p8tnv" path="res://UI/UI Elements Final/dialogue box icon.png" id="2_8frgc"]
 [ext_resource type="Texture2D" uid="uid://bvb5rwg1kdcbj" path="res://Characters/Chesa/chesa_neutral_v2.png" id="3_4uxy3"]
 [ext_resource type="PackedScene" uid="uid://baarknv7f0vfx" path="res://chesa_portrait.tscn" id="4_jfv3t"]
+[ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="6_jfv3t"]
+[ext_resource type="PackedScene" uid="uid://dyhpfjorcuxfs" path="res://UI/main_ui/generic_button.tscn" id="7_87c1l"]
 
-[node name="DialogueUI" type="Control" unique_id=711348407 node_paths=PackedStringArray("dialog_display", "name_display", "portrait_display")]
+[node name="DialogueUI" type="Control" unique_id=711348407 node_paths=PackedStringArray("dialog_display", "portrait_display")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +19,6 @@ script = ExtResource("1_n01ym")
 typing_speed = 0.05
 max_characters = 0
 dialog_display = NodePath("DialogDisplay")
-name_display = NodePath("NameLabel")
 portrait_display = NodePath("DialogueBoxIcon/ChesaPortrait")
 metadata/_custom_type_script = "uid://d1inu3rk7uoom"
 
@@ -46,18 +47,38 @@ position = Vector2(318.99994, 814)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_4uxy3")
 
-[node name="NameLabel" type="RichTextLabel" parent="." unique_id=1110935525]
-layout_mode = 0
-offset_left = 1403.0
-offset_top = 52.0
-offset_right = 1819.0
-offset_bottom = 158.0
-text = "Name:"
-
 [node name="DialogDisplay" type="RichTextLabel" parent="." unique_id=924906460]
 layout_mode = 0
+offset_left = 1407.0
+offset_top = 68.0
+offset_right = 1814.0
+offset_bottom = 1022.0
 size_flags_vertical = 3
+theme = ExtResource("6_jfv3t")
+theme_type_variation = &"TextBoxes"
+theme_override_font_sizes/normal_font_size = 26
 bbcode_enabled = true
-text = "Dialog text"
+text = "[b]CORDIE [/b] 
+This dialogue style is going to end up looking like a scipt. if i could figure out how to get the markdown to display correctly, that would be great. 
+
+[b](PLAYER NAME) [/b] 
+Okay that works, awesome.
+
+[b]CORDIE [/b] 
+So how do we proceed?
+[left][indent] 1. I don't know how we would make this into buttons, but I think they'd look good justified to the left.
+2. I also think they should run in line with the text and continue up with it as it scrolls.
+[color=yellow]3. maybe it can change colour when you've selected it, like in Disco Elysium.[/color][/indent][/left]
+[b]CORDIE [/b]
+Great idea, captain. The button down there should only appear when we're done talking; it will take the player out of the dialogue. It should say something different depending on the conversation."
+horizontal_alignment = 1
+
+[node name="GenericButton" parent="." unique_id=1424978289 instance=ExtResource("7_87c1l")]
+layout_mode = 0
+offset_left = 1431.0
+offset_top = 951.0
+offset_right = 1791.0
+offset_bottom = 1037.0
+label_text = "I should go."
 
 [connection signal="meta_clicked" from="DialogDisplay" to="." method="_on_dialog_display_meta_clicked"]
