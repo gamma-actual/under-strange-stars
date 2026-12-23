@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://dxb3oxw02l1cb"]
+
+[ext_resource type="Script" uid="uid://b5583huwp3ynl" path="res://testing_grounds.gd" id="1_7rft0"]
+[ext_resource type="PackedScene" uid="uid://cvfgdek5w5kv0" path="res://ship_hover_heads.tscn" id="2_uiouw"]
+
+[node name="TESTING GROUNDS" type="Control" unique_id=2125422328]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7rft0")
+
+[node name="Control" type="Control" parent="." unique_id=1726435806]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=889777642]
+layout_mode = 0
+offset_left = 562.0
+offset_top = 137.0
+offset_right = 827.0
+offset_bottom = 874.0
+
+[node name="MapBox" type="MarginContainer" parent="Control/PanelContainer" unique_id=1310651542]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox" unique_id=1095997500]
+layout_mode = 2
+
+[node name="Sector 1" type="PanelContainer" parent="Control/PanelContainer/MapBox/VBoxContainer" unique_id=1106324809]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1" unique_id=1696433494]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer" unique_id=318307757]
+layout_mode = 2
+text = "LSS Dorian"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer" unique_id=1788908624]
+layout_mode = 2
+
+[node name="S1B1" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer" unique_id=27888378]
+layout_mode = 2
+text = "Bridge"
+
+[node name="HSeparator" type="HSeparator" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer" unique_id=442934420]
+layout_mode = 2
+
+[node name="S1B2" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer" unique_id=574305561]
+layout_mode = 2
+text = "Server Room"
+
+[node name="HSeparator2" type="HSeparator" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer" unique_id=1737316876]
+layout_mode = 2
+
+[node name="S1B3" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer" unique_id=1180838723]
+layout_mode = 2
+text = "Crew Quarters"
+
+[node name="HSeparator" type="HSeparator" parent="Control/PanelContainer/MapBox/VBoxContainer" unique_id=1558072872]
+layout_mode = 2
+
+[node name="Sector 2" type="PanelContainer" parent="Control/PanelContainer/MapBox/VBoxContainer" unique_id=661850956]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 2" unique_id=436250408]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 2/VBoxContainer" unique_id=869283209]
+layout_mode = 2
+text = "DSS Valiant"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 2/VBoxContainer" unique_id=2136804622]
+layout_mode = 2
+
+[node name="S2B1" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 2/VBoxContainer/VBoxContainer" unique_id=2057603331]
+layout_mode = 2
+text = "Reactor"
+
+[node name="S2B2" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 2/VBoxContainer/VBoxContainer" unique_id=544851414]
+layout_mode = 2
+text = "Cryo Cells"
+
+[node name="HSeparator3" type="HSeparator" parent="Control/PanelContainer/MapBox/VBoxContainer" unique_id=744792867]
+layout_mode = 2
+
+[node name="Sector 3" type="PanelContainer" parent="Control/PanelContainer/MapBox/VBoxContainer" unique_id=19179345]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 3" unique_id=1179848420]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 3/VBoxContainer" unique_id=1251551502]
+layout_mode = 2
+text = "MHS Heisenberg"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 3/VBoxContainer" unique_id=921029202]
+layout_mode = 2
+
+[node name="S3B1" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 3/VBoxContainer/VBoxContainer" unique_id=1112920156]
+layout_mode = 2
+text = "Clean Room"
+
+[node name="S3B2" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 3/VBoxContainer/VBoxContainer" unique_id=1506129548]
+layout_mode = 2
+text = "Med-Bay"
+
+[node name="S3B3" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 3/VBoxContainer/VBoxContainer" unique_id=444946493]
+layout_mode = 2
+text = "Mess Hall
+"
+
+[node name="HSeparator2" type="HSeparator" parent="Control/PanelContainer/MapBox/VBoxContainer" unique_id=528922605]
+layout_mode = 2
+
+[node name="Sector 4" type="PanelContainer" parent="Control/PanelContainer/MapBox/VBoxContainer" unique_id=991373126]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 4" unique_id=2036652423]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 4/VBoxContainer" unique_id=1872681616]
+layout_mode = 2
+text = "OPS Tanaka"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 4/VBoxContainer" unique_id=1810695730]
+layout_mode = 2
+
+[node name="S4B1" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 4/VBoxContainer/VBoxContainer" unique_id=361545683]
+layout_mode = 2
+text = "Sleeper Cells"
+
+[node name="S4B3" type="Button" parent="Control/PanelContainer/MapBox/VBoxContainer/Sector 4/VBoxContainer/VBoxContainer" unique_id=703893557]
+layout_mode = 2
+text = "Shuttle Bay
+"
+
+[node name="ship_hover_heads" parent="." unique_id=282965318 instance=ExtResource("2_uiouw")]
+visible = false
+layout_mode = 0
+offset_left = 1349.0
+offset_top = 126.0
+offset_right = 1681.0
+offset_bottom = 313.0
+
+[connection signal="mouse_entered" from="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer/S1B1" to="." method="_on_s_1b_1_mouse_entered"]
+[connection signal="mouse_exited" from="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer/S1B1" to="." method="_on_s_1b_1_mouse_exited"]
+[connection signal="mouse_entered" from="Control/PanelContainer/MapBox/VBoxContainer/Sector 1/VBoxContainer/VBoxContainer/S1B2" to="." method="_on_s_1b_2_mouse_entered"]

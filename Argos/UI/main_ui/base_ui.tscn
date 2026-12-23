@@ -1,12 +1,6 @@
 [gd_scene format=3 uid="uid://ct2axwr5r6bea"]
 
 [ext_resource type="PackedScene" uid="uid://cj7iebuw3gxyi" path="res://UI/main_ui/player_badge.tscn" id="1_o1l1o"]
-[ext_resource type="Script" uid="uid://fhf638eai50x" path="res://UI/UIanimations/Vertical Menu/VerticalMenu.gd" id="3_1jxep"]
-[ext_resource type="Texture2D" uid="uid://xs5g64yv7faw" path="res://UI/UIanimations/Vertical Menu/splotch_test_1.png" id="4_1tm54"]
-[ext_resource type="Texture2D" uid="uid://cl3utyqutk41l" path="res://UI/UIanimations/Vertical Menu/splotch_test_2.png" id="5_yyagk"]
-[ext_resource type="Texture2D" uid="uid://d16eet0si5prd" path="res://UI/UIanimations/Vertical Menu/splotch_test_3.png" id="6_uv7wr"]
-[ext_resource type="Texture2D" uid="uid://bptpfid73xeyy" path="res://UI/UIanimations/Vertical Menu/splotch_test_4.png" id="7_41s7g"]
-[ext_resource type="PackedScene" uid="uid://c832w0nm6w3wv" path="res://UI/UIanimations/static_rust_test.tscn" id="8_5us3p"]
 
 [node name="CanvasLayer2" type="CanvasLayer" unique_id=1632169477]
 
@@ -27,25 +21,20 @@ offset_bottom = 10.0
 
 [node name="UIVert" type="Node2D" parent="." unique_id=232823930]
 position = Vector2(1674, 502)
-script = ExtResource("3_1jxep")
 
 [node name="SplotchTest1" type="Sprite2D" parent="UIVert" unique_id=384296065]
 texture_filter = 2
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("4_1tm54")
 
 [node name="SplotchTest2" type="Sprite2D" parent="UIVert" unique_id=787537840]
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("5_yyagk")
 
 [node name="SplotchTest3" type="Sprite2D" parent="UIVert" unique_id=1106653787]
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("6_uv7wr")
 
 [node name="SplotchTest4" type="Sprite2D" parent="UIVert" unique_id=2032969954]
 texture_filter = 2
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("7_41s7g")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1552299657]
 offset_left = 1552.0
@@ -174,7 +163,7 @@ layout_mode = 2
 text = "Shuttle Bay
 "
 
-[node name="StaticRustTest" parent="." unique_id=887608142 instance=ExtResource("8_5us3p")]
+[node name="StaticRustTest" parent="." unique_id=887608142]
 visible = false
 position = Vector2(457, 428)
 

@@ -12,12 +12,12 @@
 
 [node name="ShipMap" type="Node2D" unique_id=1096926038]
 
+[node name="CanvasLayer2" parent="." unique_id=1632169477 instance=ExtResource("2_0hnsp")]
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1204182927]
 position = Vector2(962, 559)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_egdde")
-
-[node name="CanvasLayer2" parent="." unique_id=1632169477 instance=ExtResource("2_0hnsp")]
 
 [node name="StartScreenMockup2001" type="Sprite2D" parent="." unique_id=1910446237]
 modulate = Color(0.862745, 0.862745, 0.862745, 1)

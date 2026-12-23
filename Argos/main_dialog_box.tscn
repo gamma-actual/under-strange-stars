@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://cckrmcmlp3elj" path="res://ShareTechMono-Regular.ttf" id="5_ialmg"]
 [ext_resource type="Texture2D" uid="uid://tkq4pamepmr5" path="res://addons/sprouty_dialogs/editor/icons/interactable/collapse-down.svg" id="6_ekjcp"]
 [ext_resource type="Script" uid="uid://cdtkvrnke623v" path="res://addons/sprouty_dialogs/nodes/dialog_option.gd" id="7_tpa3e"]
+[ext_resource type="Texture2D" uid="uid://b3p5ivjg2hb4v" path="res://UI/UI Elements Final/frame_dialogue.png" id="8_705a8"]
 
 [node name="MainDialogBox" type="Control" unique_id=1091939474 node_paths=PackedStringArray("dialog_display", "name_display", "continue_indicator", "portrait_display", "options_container", "option_template")]
 custom_minimum_size = Vector2(600, 150)
@@ -25,6 +26,17 @@ continue_indicator = NodePath("VBoxContainer/ContinueIndicator")
 portrait_display = NodePath("PortraitDisplay")
 options_container = NodePath("VBoxContainer/OptionsContainer")
 option_template = NodePath("VBoxContainer/OptionsContainer/DialogOption")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1381733610]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.3330001
+anchor_bottom = 1.3330001
+offset_right = 0.6398926
+offset_bottom = 0.35998535
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_705a8")
 
 [node name="DialogueBoxTexture" type="TextureRect" parent="." unique_id=1415884189]
 layout_mode = 0
