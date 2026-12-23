@@ -103,6 +103,18 @@ texture_normal = ExtResource("3_iy0wb")
 texture_hover = ExtResource("4_dv1ti")
 texture_click_mask = ExtResource("5_qp6x8")
 
+[node name="two" type="Sprite2D" parent="." unique_id=2094756547]
+scale = Vector2(1.3, 1.3)
+
+[node name="TextureButton" type="TextureButton" parent="two" unique_id=2100648462]
+offset_left = -640.0
+offset_top = -640.0
+offset_right = 640.0
+offset_bottom = 640.0
+texture_normal = ExtResource("12_n3gab")
+texture_hover = ExtResource("13_hc0m2")
+texture_click_mask = ExtResource("30_32lmo")
+
 [node name="three" type="Sprite2D" parent="." unique_id=1513890614]
 scale = Vector2(0.65, 0.65)
 
@@ -171,18 +183,6 @@ offset_bottom = 640.0
 texture_normal = ExtResource("25_1tjnd")
 texture_hover = ExtResource("26_do2eu")
 texture_click_mask = ExtResource("27_pay6l")
-
-[node name="two" type="Sprite2D" parent="." unique_id=2094756547]
-scale = Vector2(1.3, 1.3)
-
-[node name="TextureButton" type="TextureButton" parent="two" unique_id=2100648462]
-offset_left = -640.0
-offset_top = -640.0
-offset_right = 640.0
-offset_bottom = 640.0
-texture_normal = ExtResource("12_n3gab")
-texture_hover = ExtResource("13_hc0m2")
-texture_click_mask = ExtResource("30_32lmo")
 
 [node name="one" type="Sprite2D" parent="." unique_id=1281492133]
 

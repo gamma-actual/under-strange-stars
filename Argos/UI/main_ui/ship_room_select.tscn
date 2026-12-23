@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bsinmq7y6nlya" path="res://UI/UI Elements Final/ship_select_base.png" id="1_bsw2r"]
 [ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="2_rrm2g"]
 [ext_resource type="PackedScene" uid="uid://b80t1c7qsbtbm" path="res://UI/main_ui/ship_select_button.tscn" id="3_e0d5e"]
+[ext_resource type="PackedScene" uid="uid://cj7iebuw3gxyi" path="res://UI/main_ui/player_badge.tscn" id="4_trsxf"]
+[ext_resource type="PackedScene" uid="uid://bildqwetta28f" path="res://ship_animation.tscn" id="5_bsw2r"]
 
 [node name="Control" type="Control" unique_id=2098427597]
 layout_mode = 3
@@ -12,16 +14,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1915586759]
+[node name="SelectBox" type="TextureRect" parent="." unique_id=1915586759]
 layout_mode = 0
-offset_left = 1369.0
+offset_left = 1383.0
 offset_top = 39.0
-offset_right = 2046.0
+offset_right = 2060.0
 offset_bottom = 1364.0
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("1_bsw2r")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=2091683932]
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectBox" unique_id=2091683932]
 layout_mode = 0
 offset_left = 47.737
 offset_top = 63.69301
@@ -29,7 +31,7 @@ offset_right = 619.737
 offset_bottom = 1183.693
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="TextureRect/VBoxContainer" unique_id=1222986435]
+[node name="Label" type="Label" parent="SelectBox/VBoxContainer" unique_id=1222986435]
 layout_mode = 2
 theme = ExtResource("2_rrm2g")
 theme_type_variation = &"MenuTitles"
@@ -37,13 +39,13 @@ theme_override_font_sizes/font_size = 33
 text = "SS LOBSTER"
 horizontal_alignment = 1
 
-[node name="ShipSelectButton" parent="TextureRect/VBoxContainer" unique_id=101451881 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton" parent="SelectBox/VBoxContainer" unique_id=101451881 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton2" parent="TextureRect/VBoxContainer" unique_id=516764571 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton2" parent="SelectBox/VBoxContainer" unique_id=516764571 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="TextureRect/VBoxContainer" unique_id=797335235]
+[node name="Label2" type="Label" parent="SelectBox/VBoxContainer" unique_id=797335235]
 layout_mode = 2
 theme = ExtResource("2_rrm2g")
 theme_type_variation = &"MenuTitles"
@@ -51,31 +53,31 @@ theme_override_font_sizes/font_size = 33
 text = "RINGS"
 horizontal_alignment = 1
 
-[node name="ShipSelectButton3" parent="TextureRect/VBoxContainer" unique_id=745695450 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton3" parent="SelectBox/VBoxContainer" unique_id=745695450 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton4" parent="TextureRect/VBoxContainer" unique_id=1221299854 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton4" parent="SelectBox/VBoxContainer" unique_id=1221299854 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton5" parent="TextureRect/VBoxContainer" unique_id=177970650 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton5" parent="SelectBox/VBoxContainer" unique_id=177970650 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton6" parent="TextureRect/VBoxContainer" unique_id=205238793 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton6" parent="SelectBox/VBoxContainer" unique_id=205238793 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton7" parent="TextureRect/VBoxContainer" unique_id=1901199179 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton7" parent="SelectBox/VBoxContainer" unique_id=1901199179 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton8" parent="TextureRect/VBoxContainer" unique_id=630680549 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton8" parent="SelectBox/VBoxContainer" unique_id=630680549 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton9" parent="TextureRect/VBoxContainer" unique_id=1560689059 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton9" parent="SelectBox/VBoxContainer" unique_id=1560689059 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton10" parent="TextureRect/VBoxContainer" unique_id=1590557890 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton10" parent="SelectBox/VBoxContainer" unique_id=1590557890 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="TextureRect/VBoxContainer" unique_id=1262843077]
+[node name="Label3" type="Label" parent="SelectBox/VBoxContainer" unique_id=1262843077]
 layout_mode = 2
 theme = ExtResource("2_rrm2g")
 theme_type_variation = &"MenuTitles"
@@ -83,13 +85,13 @@ theme_override_font_sizes/font_size = 33
 text = "DEEP SPACE STATION "
 horizontal_alignment = 1
 
-[node name="ShipSelectButton11" parent="TextureRect/VBoxContainer" unique_id=336925074 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton11" parent="SelectBox/VBoxContainer" unique_id=336925074 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="ShipSelectButton12" parent="TextureRect/VBoxContainer" unique_id=266619431 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton12" parent="SelectBox/VBoxContainer" unique_id=266619431 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
 
-[node name="Label4" type="Label" parent="TextureRect/VBoxContainer" unique_id=1071427871]
+[node name="Label4" type="Label" parent="SelectBox/VBoxContainer" unique_id=1071427871]
 layout_mode = 2
 theme = ExtResource("2_rrm2g")
 theme_type_variation = &"MenuTitles"
@@ -97,5 +99,11 @@ theme_override_font_sizes/font_size = 33
 text = "CORDIE'S FREIGHTER"
 horizontal_alignment = 1
 
-[node name="ShipSelectButton13" parent="TextureRect/VBoxContainer" unique_id=1185966208 instance=ExtResource("3_e0d5e")]
+[node name="ShipSelectButton13" parent="SelectBox/VBoxContainer" unique_id=1185966208 instance=ExtResource("3_e0d5e")]
 layout_mode = 2
+
+[node name="PlayerBadge" parent="." unique_id=104050344 instance=ExtResource("4_trsxf")]
+layout_mode = 1
+
+[node name="ShipAnimation" parent="." unique_id=254934088 instance=ExtResource("5_bsw2r")]
+position = Vector2(740, 534)

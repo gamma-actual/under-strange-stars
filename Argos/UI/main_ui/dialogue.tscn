@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://baarknv7f0vfx" path="res://chesa_portrait.tscn" id="4_jfv3t"]
 [ext_resource type="Theme" uid="uid://boi3jnrv7et08" path="res://UIthemehopefully.tres" id="6_jfv3t"]
 [ext_resource type="PackedScene" uid="uid://dyhpfjorcuxfs" path="res://UI/main_ui/generic_button.tscn" id="7_87c1l"]
+[ext_resource type="PackedScene" uid="uid://cj7iebuw3gxyi" path="res://UI/main_ui/player_badge.tscn" id="8_tf8f0"]
 
 [node name="DialogueUI" type="Control" unique_id=711348407 node_paths=PackedStringArray("dialog_display", "portrait_display")]
 layout_mode = 3
@@ -80,5 +81,9 @@ offset_top = 951.0
 offset_right = 1791.0
 offset_bottom = 1037.0
 label_text = "I should go."
+
+[node name="PlayerBadge" parent="." unique_id=104050344 instance=ExtResource("8_tf8f0")]
+layout_mode = 1
+shipmap = false
 
 [connection signal="meta_clicked" from="DialogDisplay" to="." method="_on_dialog_display_meta_clicked"]

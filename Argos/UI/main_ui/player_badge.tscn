@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://buui6f0014ukf" path="res://UI/UI Elements Final/badge base1.png" id="1_6palx"]
 [ext_resource type="Script" uid="uid://dy625qwlyf5qj" path="res://UI/main_ui/player_badge.gd" id="1_sx4ob"]
 [ext_resource type="Texture2D" uid="uid://bsxety2eehcyh" path="res://UI/UI Elements Final/badge base2.png" id="2_pw53x"]
+[ext_resource type="Texture2D" uid="uid://bo6k1w02jr3sn" path="res://UI/UI Elements Final/frame_ship_screen.png" id="3_b8unw"]
 [ext_resource type="PackedScene" uid="uid://bbu0r67eriruh" path="res://UI/main_ui/badge_button.tscn" id="3_sx4ob"]
 [ext_resource type="Texture2D" uid="uid://cm0s07xlkqm47" path="res://UI/UI Elements Final/badge icon journal.png" id="4_4pu13"]
 [ext_resource type="Texture2D" uid="uid://b0m7qfea7psbn" path="res://UI/UI Elements Final/badge icon id.png" id="5_b8unw"]
@@ -23,7 +24,8 @@ offset_transform_enabled = true
 offset_transform_visual_only = false
 script = ExtResource("1_sx4ob")
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=886358061]
+[node name="FrameForDialogue" type="TextureRect" parent="." unique_id=886358061]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.3330001
@@ -33,14 +35,24 @@ offset_bottom = 0.35998535
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("9_4pu13")
 
+[node name="FrameForShipScreen" type="TextureRect" parent="." unique_id=1454186993]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.3330001
+anchor_bottom = 1.3330001
+offset_right = 0.6398926
+offset_bottom = 0.35998535
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("3_b8unw")
+
 [node name="BadgeTabs" type="VBoxContainer" parent="." unique_id=52512157]
 show_behind_parent = true
 layout_mode = 0
-offset_left = 219.0
-offset_top = 9.0
-offset_right = 405.0
-offset_bottom = 294.0
-scale = Vector2(0.75, 0.75)
+offset_left = 193.0
+offset_top = 13.0
+offset_right = 379.0
+offset_bottom = 298.0
+scale = Vector2(0.64, 0.64)
 offset_transform_enabled = true
 theme_override_constants/separation = 6
 
@@ -64,9 +76,11 @@ texture_icon = ExtResource("6_8eua4")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1395484812]
 layout_mode = 0
-offset_right = 285.0
-offset_bottom = 285.0
-scale = Vector2(0.75, 0.75)
+offset_left = 4.515
+offset_top = 6.065
+offset_right = 289.515
+offset_bottom = 291.065
+scale = Vector2(0.64, 0.64)
 offset_transform_enabled = true
 offset_transform_position = Vector2(10, 10)
 texture = ExtResource("1_6palx")

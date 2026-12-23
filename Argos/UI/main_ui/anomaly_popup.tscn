@@ -28,7 +28,7 @@ offset_top = 124.0
 offset_right = 1513.3334
 offset_bottom = 641.3334
 
-[node name="DescriptionOfPlanet" type="RichTextLabel" parent="AnomalyPopUpBase" unique_id=328614396]
+[node name="DescriptionOfAnomaly" type="RichTextLabel" parent="AnomalyPopUpBase" unique_id=328614396]
 layout_mode = 0
 offset_left = 42.666656
 offset_top = 652.0
