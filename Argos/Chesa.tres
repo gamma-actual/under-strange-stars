@@ -26,6 +26,7 @@ typing_sound = {}
 [resource]
 script = ExtResource("1_4y7hn")
 key_name = "Chesa"
+csv_name_key = "CHESA_CHAR"
 display_name = {
 "default": "Chesa",
 "en": ""

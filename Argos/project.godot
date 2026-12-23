@@ -313,41 +313,5 @@ translation/characters/character_names_csv=-1
 translation/localization/default_locale="en"
 translation/localization/locales=["en"]
 internal/variables={}
-internal/play_dialog_path="res://Sprouty.tres"
-internal/play_start_id="EVENT1"
-internal/last_opened_files=[{
-"path": "res://Sprouty.tres",
-"uid": 1121075378010454664,
-"view_state": {
-"scroll_offset": Vector2(2886.1326, -855.72656),
-"zoom": 0.25582466
-}
-}, {
-"path": "res://Chesa.tres",
-"uid": 8417256546466403752,
-"view_state": {
-"portrait_search": "",
-"portrait_tree_state": {
-"selected_path": "",
-"tree_items": {
-"algo": {
-"collapsed": false
-}
-}
-},
-"section_visibility": {
-"dialog_box_settings": true,
-"portrait_list": true,
-"portrait_settings": true
-},
-"selected_portrait_path": ""
-}
-}, {
-"path": "res://Filler.tres",
-"uid": 667707129641275994,
-"view_state": {
-"scroll_offset": Vector2(135.78674, -99.4142),
-"zoom": 0.620921
-}
-}]
-internal/last_selected_file_index=2
+text/auto_advance/auto_advance_enabled_at_start=false
+text/auto_advance/auto_advance_delay=0.1

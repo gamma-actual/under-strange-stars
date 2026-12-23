@@ -91,13 +91,14 @@ func _enter_tree() -> void:
 		"DialogBoxCanvas", SproutyDialogsSettingsManager.get_setting("dialog_box_canvas_layer"))
 	
 	# Load the default dialog box
-	var default_box_uid = SproutyDialogsSettingsManager.get_setting("default_dialog_box")
-	if not SproutyDialogsFileUtils.check_valid_uid_path(default_box_uid):
+	var default_box = SproutyDialogsReferenceUtils.normalize_reference_dict(
+			SproutyDialogsSettingsManager.get_setting("default_dialog_box"))
+	var default_box_path = SproutyDialogsReferenceUtils.get_reference_path(default_box)
+	if default_box_path.is_empty():
 		printerr("[Sprouty Dialogs] No default dialog box scene found." \
 				+ " Check that the default dialog box is set in Settings > General" \
 				+ " plugin tab, and that the scene resource exists.")
 		return
-	var default_box_path = ResourceUID.get_id_path(default_box_uid)
 	_dialog_boxes[default_box_path] = load(default_box_path)
 
 
@@ -123,10 +124,9 @@ func release_resources(dialog_data: SproutyDialogsDialogueData, start_id: String
 	for char in dialog_data.characters[start_id]:
 		# Remove the dialog boxes loaded if they are not used anymore
 		if _characters_data.has(char):
-			var dialog_box_uid = _characters_data[char].dialog_box_uid
-			var dialog_box_path = ""
-			if SproutyDialogsFileUtils.check_valid_uid_path(dialog_box_uid):
-				dialog_box_path = ResourceUID.get_id_path(dialog_box_uid)
+			var dialog_box_path = SproutyDialogsReferenceUtils.get_reference_path_from_uid(
+					_characters_data[char].dialog_box_uid,
+					_characters_data[char].dialog_box_path)
 			if _dialog_boxes_count.has(dialog_box_path):
 				_dialog_boxes_count[dialog_box_path] -= 1
 				# If the dialog box is not used anymore
@@ -181,37 +181,43 @@ func load_resources(dialog_data: SproutyDialogsDialogueData, start_id: String) -
 	for char in dialog_data.characters[start_id]:
 		# Load the character data resource if not already loaded
 		if not _characters_data.has(char):
-			var char_uid = dialog_data.characters[start_id][char]
-			if not SproutyDialogsFileUtils.check_valid_uid_path(char_uid):
+			var char_data = SproutyDialogsFileUtils.load_character_reference(
+					char, dialog_data.characters[start_id][char])
+			if not char_data is SproutyDialogsCharacterData:
 				printerr("[Sprouty Dialogs] No character resource found for '" + char \
 						+ "' character in dialog: " + dialog_data.resource_path + \
-						". Check that the '" + char + ".tres' character file exists"
+						". Check that the '" + char + ".tres' character file exists" \
 						+ " or reassign the character in the dialogue nodes.")
 				return
-			else: # Load the character data resource
-				_characters_data[char] = load(ResourceUID.get_id_path(char_uid))
-				_characters_count[char] = 1
+			# Ensure the key name is always the current file name
+			char_data.sync_key_name()
+			_characters_data[char] = char_data
+			_characters_count[char] = 1
 		else:
 			_characters_count[char] += 1
 		
 		# Load the dialog box for the character if not already loaded
-		var dialog_box_uid = _characters_data[char].dialog_box_uid
-		if not SproutyDialogsFileUtils.check_valid_uid_path(dialog_box_uid):
-			if dialog_box_uid != -1:
+		var dialog_box_path = SproutyDialogsReferenceUtils.get_reference_path_from_uid(
+				_characters_data[char].dialog_box_uid,
+				_characters_data[char].dialog_box_path)
+		if dialog_box_path.is_empty():
+			if _characters_data[char].dialog_box_uid != -1 \
+					or not _characters_data[char].dialog_box_path.is_empty():
 				printerr("[Sprouty Dialogs] No dialog box found for '" + char \
 						+ "' character in dialog: " + dialog_data.resource_path + \
 						". Check that the file '" + _characters_data[char].dialog_box_path \
 						+ "' exists. Using default dialog box instead.")
 			# Use the default dialog box if no dialog box is set for the character
-			dialog_box_uid = SproutyDialogsSettingsManager.get_setting("default_dialog_box")
-			if not SproutyDialogsFileUtils.check_valid_uid_path(dialog_box_uid):
+			dialog_box_path = SproutyDialogsReferenceUtils.get_reference_path(
+					SproutyDialogsReferenceUtils.normalize_reference_dict(
+						SproutyDialogsSettingsManager.get_setting("default_dialog_box")))
+			if dialog_box_path.is_empty():
 				printerr("[Sprouty Dialogs] No default dialog box scene found." \
 						+ " Check that the default dialog box is set in Settings > General" \
 						+ " plugin tab, and that the scene resource exists.")
 				return
 		
 		# Load the dialog box if not already loaded
-		var dialog_box_path = ResourceUID.get_id_path(dialog_box_uid)
 		if not _dialog_boxes.has(dialog_box_path) or not _dialog_boxes_count.has(dialog_box_path):
 			_dialog_boxes[dialog_box_path] = load(dialog_box_path)
 			_dialog_boxes_count[dialog_box_path] = 1
@@ -240,15 +246,16 @@ func _load_portraits(character_name: String, portrait_names: Array) -> void:
 						+ " in the character resource.")
 				_portraits[character_name][portrait_name] = null
 				continue
-			# If the portrait UID is set, load the portrait scene
-			if not SproutyDialogsFileUtils.check_valid_uid_path(portrait_data.portrait_scene_uid):
+			var portrait_scene_path = SproutyDialogsReferenceUtils.get_reference_path_from_uid(
+					portrait_data.portrait_scene_uid, portrait_data.portrait_scene_path)
+			if portrait_scene_path.is_empty():
 				printerr("[Sprouty Dialogs] No portrait scene found for '" + portrait_name \
 						+ "' in character '" + character_name + "'. Check that the file '" \
 						+ portrait_data.portrait_scene_path + "' exists.")
 				_portraits[character_name][portrait_name] = null
 				continue
 			else: # Load the portrait scene
-				var portrait_scene = load(ResourceUID.get_id_path(portrait_data.portrait_scene_uid))
+				var portrait_scene = load(portrait_scene_path)
 				_portraits[character_name][portrait_name] = portrait_scene
 		
 		if not _portraits_count[character_name].has(portrait_name):
@@ -261,29 +268,73 @@ func _load_portraits(character_name: String, portrait_names: Array) -> void:
 #region === Instantiate Resources ==============================================
 
 ## Instantiate a dialog box for a character in the scene.
-## Instantiate from the loaded dialog boxes for the dialogs in the current scene.
+## This will instantiate the dialog box scene for the character and add it to 
+## the specified parent node.
+##
+## If the character has a dialog box override, it will be used instead of the 
+## setted in the character data resource. Otherwise, the dialog box will be 
+## instantiated from the loaded dialog boxes for the dialogs in the current scene,
+## in case the character has a dialog box set in the character data resource.
+## In other case, the default override or the default dialog box from settings will be used.
+##
 ## Cannot instantiate a dialog box that was not previously loaded.
-func instantiate_dialog_box(character_name: String, dialog_box_parent: Node) -> DialogBox:
-	var dialog_box_uid = ""
-	if not character_name.is_empty():
-		dialog_box_uid = _characters_data[character_name].dialog_box_uid
-	
-	# If no character or the character has no dialog box, use the default dialog box
-	if character_name.is_empty() or not SproutyDialogsFileUtils.check_valid_uid_path(dialog_box_uid):
-		dialog_box_uid = SproutyDialogsSettingsManager.get_setting("default_dialog_box")
+func instantiate_dialog_box(
+		character_name: String,
+		dialog_box_parent: Node = null,
+		dialog_box_override: DialogBox = null,
+		ignore_display_override: bool = false,
+		dialog_box_char_override: Dictionary = {
+			"dialog_box": null,
+			"ignore_display_override": false
+		},
+	) -> DialogBox:
+	var dialog_box = dialog_box_char_override.get("dialog_box")
+	var using_default_override = false
+	if not dialog_box:
+		# If there is no override for the character, instantiate it from the character data
+		var dialog_box_path := ""
+		if not character_name.is_empty():
+			if not _characters_data.has(character_name):
+				printerr("[Sprouty Dialogs] Cannot instantiate dialog box. No character data "
+						+ "is loaded for the character '" + character_name
+						+ "'. Check that the character file exists and is referenced in the "
+						+ "dialogue nodes of the current dialogue.")
+				return null
+			dialog_box_path = SproutyDialogsReferenceUtils.get_reference_path_from_uid(
+					_characters_data[character_name].dialog_box_uid,
+					_characters_data[character_name].dialog_box_path)
+		
+		# If no character or the character has no dialog box, use the default override or dialog box from settings
+		if character_name.is_empty() or dialog_box_path.is_empty():
+			if dialog_box_override:
+				# If there is a dialog box default override, use it
+				dialog_box = dialog_box_override
+				using_default_override = true
+			else: # If no override, use the default dialog box from settings
+				dialog_box_path = SproutyDialogsReferenceUtils.get_reference_path(
+					SproutyDialogsReferenceUtils.normalize_reference_dict(
+						SproutyDialogsSettingsManager.get_setting("default_dialog_box")))
 
-	var dialog_box_path = ResourceUID.get_id_path(dialog_box_uid)
-	
-	if not _dialog_boxes.has(dialog_box_path):
-		printerr("[Sprouty Dialogs] Cannot instantiate dialog box. No dialog box" \
-				+ " scene is loaded for the character " + character_name \
-				+ ". Check if the character is in a dialog of the current scene.")
-		return null
-	var dialog_box = _dialog_boxes[dialog_box_path].instantiate()
+		if not dialog_box: # If no dialog box yet, instantiate it from the loaded dialog boxes
+			if not _dialog_boxes.has(dialog_box_path):
+				printerr("[Sprouty Dialogs] Cannot instantiate dialog box. No dialog box" \
+						+ " scene is loaded for the character " + character_name \
+						+ ". Check if the character is in a dialog of the current scene.")
+				return null
+			dialog_box = _dialog_boxes[dialog_box_path].instantiate()
 
-	if dialog_box_parent: # Add the dialog box to the specified parent
+	if dialog_box_parent:
+		# If there is a parent override, and no ignore display override, add it to the parent
+		if using_default_override and not ignore_display_override \
+			or not using_default_override and not dialog_box_char_override["ignore_display_override"]:
+			if dialog_box.get_parent():
+				dialog_box.get_parent().remove_child(dialog_box)
 			dialog_box_parent.add_child(dialog_box)
-	else: # If not, add the dialog box to the default canvas
+		# If does not have a parent, but there is a parent override, add to it
+		elif not dialog_box.get_parent():
+			dialog_box_parent.add_child(dialog_box)
+	# If there is no parent or parent override, add it to the default canvas 
+	elif not dialog_box.get_parent(): # (If does not have a parent yet)
 		_dialog_boxes_canvas.add_child(dialog_box)
 
 	return dialog_box

@@ -16,6 +16,8 @@ extends Control
 
 ## Emitted when the dialog is started.
 signal dialog_starts
+## Emitted when the dialog starts typing.
+signal dialog_typing_starts
 ## Emitted when the dialog ends typing.
 signal dialog_typing_ends
 ## Emitted when the dialog is ended.
@@ -70,12 +72,21 @@ signal option_selected(option_index: int)
 ## [br][br][color=tomato]This component is required to display the dialog options. [/color]
 @export var option_template: DialogOption
 
+## Flag to control if text reveal skipping is enabled.
+var text_reveal_skippable: bool = true
 ## Timer to control the typing speed of the dialog.
 var _type_timer: Timer
 ## Timer to control if the dialog can be skipped.
 var _can_skip_timer: Timer
 ## Flag to control if the dialog can be skipped.
 var _can_skip: bool = true
+
+## If true, the dialog will automatically progress after a delay.
+var _auto_advance_enabled: bool = false
+## Delay in seconds before advance to the next sentence or node.
+var _auto_advance_delay: float = 0.1
+## Timer to control the auto advance.
+var _auto_advance_timer: Timer
 
 ## Array to store the typing speed intervals for different parts of the dialog.
 var _typing_speed_intervals: Array = []
@@ -129,7 +140,16 @@ func _enter_tree() -> void:
 		_can_skip_timer = Timer.new()
 		add_child(_can_skip_timer)
 		_can_skip_timer.wait_time = SproutyDialogsSettingsManager.get_setting("can_skip_delay")
-		_can_skip_timer.timeout.connect(func(): _can_skip = true)
+		_can_skip_timer.timeout.connect(func(): _can_skip = text_reveal_skippable)
+		
+		var auto_advance_delay = SproutyDialogsSettingsManager.get_setting("auto_advance_delay")
+		if auto_advance_delay != null: _auto_advance_delay = auto_advance_delay
+		_auto_advance_timer = Timer.new()
+		add_child(_auto_advance_timer)
+		_auto_advance_timer.one_shot = true
+		_auto_advance_timer.wait_time = _auto_advance_delay
+		_auto_advance_timer.timeout.connect(_on_auto_advance_timer_timeout)
+
 		hide()
 
 
@@ -176,14 +196,10 @@ func _input(event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed(
 			SproutyDialogsSettingsManager.get_setting("continue_input_action")):
-		if not _display_completed and _can_skip: # Skip dialog typing and show the full text
+		if not _display_completed and text_reveal_skippable and _can_skip: # Skip dialog typing and show the full text
 			_skip_dialog_typing()
 		elif _display_completed: # Continue dialog when the text is fully displayed
-				if _current_sentence < _sentences.size() - 1:
-					_current_sentence += 1
-					_display_new_sentence(_sentences[_current_sentence])
-				else: # Continue with the next dialog node
-					continue_dialog.emit()
+			_continue_dialogue()
 
 	if block_input_propagation: # Block input propagation to other nodes in the scene tree
 		get_viewport().set_input_as_handled()
@@ -191,6 +207,9 @@ func _input(event: InputEvent) -> void:
 
 ## Play a dialog on dialog box
 func play_dialog(character_name: String, dialog_data: Dictionary) -> void:
+	_auto_advance_timer.stop()
+	_type_timer.stop()
+
 	if not _is_started: # First time the dialog is started
 		await _on_dialog_box_open()
 	hide_options()
@@ -255,6 +274,12 @@ func stop_dialog(close_dialog: bool = false) -> void:
 		hide()
 
 
+## Set auto-advance option
+func set_auto_advance(enabled: bool, delay: float = _auto_advance_delay) -> void:
+	_auto_advance_enabled = enabled
+	_auto_advance_delay = delay
+
+
 ## Skip the dialog typing and show the full text
 func _skip_dialog_typing() -> void:
 	dialog_display.visible_characters = dialog_display.text.length()
@@ -266,6 +291,16 @@ func _skip_dialog_typing() -> void:
 	_can_skip = false # Prevent skipping too fast
 	_can_skip_timer.start()
 	_on_display_completed()
+
+
+## Continue playing the dialogue
+func _continue_dialogue() -> void:
+	_auto_advance_timer.stop()
+	if _current_sentence < _sentences.size() - 1:
+		_current_sentence += 1
+		_display_new_sentence(_sentences[_current_sentence])
+	else: # Continue with the next dialog node
+		continue_dialog.emit()
 
 
 #region === Virtual methods ====================================================
@@ -308,6 +343,7 @@ func is_displaying_portrait() -> bool:
 func display_portrait(character_parent: Node, portrait_node: Node) -> void:
 	if not portrait_display:
 		printerr("[Sprouty Dialogs] Cannot display the portrait in the dialog box. The dialog box doesn't have a portrait display.")
+		return
 	
 	if not portrait_display.has_node(NodePath(character_parent.name)):
 		character_parent.add_child(portrait_node)
@@ -390,15 +426,45 @@ func _split_dialog_by_lines(dialog: String) -> Array:
 	return sentences
 
 
+## Split a dialog into words, keeping bbcode tags intact even if they contain
+## spaces (e.g. [code][img region=0,0,64,64 width=60]res://icon.png[/img][/code]).
+func _split_dialog_into_words(dialog: String) -> Array:
+	var words: Array = []
+	var word: String = ""
+	var in_tag: bool = false
+	var escaped: bool = false
+	for i in dialog.length():
+		var character: String = dialog[i]
+		if escaped:
+			escaped = false
+			word += character
+			continue
+		if character == "\\":
+			escaped = true
+			word += character
+			continue
+		if character == "[" and not in_tag and dialog.find("]", i) != -1:
+			in_tag = true
+		elif character == "]" and in_tag:
+			in_tag = false
+		if character == " " and not in_tag:
+			words.append(word)
+			word = ""
+		else:
+			word += character
+	words.append(word)
+	return words
+
+
 ## Split dialog by characters max limit if the setting is enabled.
 ## If the dialog is longer than the max characters limit, it will be split into
 ## multiple sentences, preserving the continuity of the bbcode tags.
 func _split_dialog_by_characters(dialog: String) -> Array:
 	if not SproutyDialogsSettingsManager.get_setting("split_dialog_by_max_characters") \
-			or max_characters > dialog.length():
+			or max_characters >= dialog.length():
 		return [dialog]
 	
-	var words: Array = dialog.split(" ")
+	var words: Array = _split_dialog_into_words(dialog)
 	var sentences: Array[String] = []
 	var clean_sentence: String = ""
 	var sentence: String = ""
@@ -412,22 +478,40 @@ func _split_dialog_by_characters(dialog: String) -> Array:
 	while i < words.size():
 		var word = words[i]
 		var clean_word = regex.sub(word, "", true)
-		var aux_sentence = clean_sentence + " " + clean_word
-		# If the sentence is short than the limit, add the word to the sentence
-		if aux_sentence.length() < max_characters:
-			sentence += " " + word
-			clean_sentence += "" + clean_word
+		var aux_sentence = clean_sentence
+		if aux_sentence != "":
+			aux_sentence += " " + clean_word
+		else:
+			aux_sentence = clean_word
+
+		# If the sentence is shorter than the limit, add the word to the sentence
+		if aux_sentence.length() <= max_characters:
+			if sentence != "":
+				sentence += " " + word
+			else:
+				sentence = word
+			if clean_sentence != "":
+				clean_sentence += " " + clean_word
+			else:
+				clean_sentence = clean_word
 			opened_tags = _get_opened_tags_from_sentence(word, opened_tags, regex)
 			i += 1
-		else: # If the sentence is longer, cut it and add to the sentences list
-			sentence = _add_tags_to_sentence(sentence, next_sentence_tags)
-			next_sentence_tags = opened_tags.duplicate()
-			sentence = sentence.strip_edges()
+		else:
+			# If the sentence is empty, force the current word into the sentence
+			# to avoid an infinite loop on a single long word.
+			if sentence.strip_edges() == "":
+				sentence = word
+				clean_sentence = clean_word
+				opened_tags = _get_opened_tags_from_sentence(word, opened_tags, regex)
+				i += 1
+			
+			sentence = _add_tags_to_sentence(sentence, next_sentence_tags).strip_edges()
 			if sentence != "":
 				sentences.append(sentence)
 			clean_sentence = ""
 			sentence = ""
-	
+			next_sentence_tags = opened_tags.duplicate()
+
 	if sentence != "": # Add the last sentence to the list
 		sentence = _add_tags_to_sentence(sentence, next_sentence_tags)
 		sentences.append(sentence)
@@ -442,10 +526,10 @@ func _get_opened_tags_from_sentence(sentence: String, opened_tags: Array, regex:
 	for tag in tags:
 		if tag.begins_with("[/"): # Look for closing tags
 			var tag_begin = tag.replace("[/", "[").replace("]", "")
-			var open_tag_index = opened_tags.find(
+			var open_tag_index = opened_tags.find_custom(
 				func(open_tag): return open_tag.begins_with(tag_begin)
 			)
-			if open_tag_index: # Remove from opened tags if a closing tag was found
+			if open_tag_index >= 0: # Remove from opened tags if a closing tag was found
 				opened_tags.erase(opened_tags[open_tag_index])
 		else:
 			opened_tags.append(tag) # If not, add to opened tags
@@ -495,6 +579,7 @@ func _display_new_sentence(sentence: String) -> void:
 		_type_timer.start()
 		_type_timer.wait_time = _get_typing_speed_at(_current_sentence_start_index)
 		_type_timer.start()
+		dialog_typing_starts.emit()
 
 
 ## Timer to type the dialog characters
@@ -519,6 +604,18 @@ func _on_display_completed() -> void:
 		continue_indicator.show()
 	_display_completed = true
 	dialog_typing_ends.emit()
+
+	# If autoplay is enabled, automatically progress after the configured delay
+	if _auto_advance_enabled and not _is_displaying_options and _is_running:
+		_auto_advance_timer.wait_time = _auto_advance_delay
+		_auto_advance_timer.start()
+
+
+## Continue the auto advance after delay timeout
+func _on_auto_advance_timer_timeout() -> void:
+	if not _auto_advance_enabled or not _is_running or _is_displaying_options:
+		return
+	_continue_dialogue()
 
 
 ## When the dialog ends, close the dialog box

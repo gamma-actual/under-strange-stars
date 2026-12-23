@@ -7,7 +7,7 @@ extends Node
 # -----------------------------------------------------------------------------
 ## This class manages the variables in the Sprouty Dialogs plugin.
 ## It provides methods to get, set, check, parse variables in strings
-## and get assigment and comparision operations results.
+## and get assigment and comparison operations results.
 # -----------------------------------------------------------------------------
 
 ## Dictionary to store variable names, types and values
@@ -147,7 +147,7 @@ func set_variable(name: String, value: Variant) -> void:
 		var autoloads = _get_autoloads()
 		if autoloads.has(from):
 			var variable_name = name.get_slice(".", 1)
-			if autoloads[from].get(variable_name):
+			if has_variable(name):
 				autoloads[from].set(variable_name, value)
 				return
 			else:

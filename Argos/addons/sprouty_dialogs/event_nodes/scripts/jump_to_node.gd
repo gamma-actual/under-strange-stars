@@ -88,15 +88,18 @@ func set_data(dict: Dictionary) -> void:
 	_target_input.set_value(_target_id)
 
 	if dict.has("to_dialogue_uid"):
-		if SproutyDialogsFileUtils.check_valid_uid_path(dict["to_dialogue_uid"]):
-			var path = ResourceUID.get_id_path(dict["to_dialogue_uid"])
-			_load_dialogue(load(path))
-		elif not dict["to_dialogue_path"].is_empty():
-			printerr("[Sprouty Dialogs] The dialogue file '" + dict["to_dialogue_path"]
+		var dialogue_path = SproutyDialogsReferenceUtils.get_reference_path_from_uid(
+				dict.get("to_dialogue_uid", -1), str(dict.get("to_dialogue_path", "")))
+		if ResourceLoader.exists(dialogue_path):
+			_load_dialogue(load(dialogue_path))
+		elif not str(dict.get("to_dialogue_path", "")).is_empty():
+			printerr("[Sprouty Dialogs] The dialogue file '" + str(dict["to_dialogue_path"])
 				+ "' cannot be found by Jump To Node #" + str(node_index)
 				+ ". Please check if the dialogue file exist or select another one.")
 	
-	_jump_to_dialogue_toggle.button_pressed = dict.get("jump_to_dialogue", false)
+	_jump_to_dialogue_toggle.set_pressed_no_signal(dict.get("jump_to_dialogue", false))
+	_dialogue_container.visible = dict.get("jump_to_dialogue", false)
+	_refresh_target_options()
 
 #endregion
 
@@ -182,17 +185,23 @@ func _on_target_input_focus_exited() -> void:
 	if _id_modified:
 		_id_modified = false
 		modified.emit(true)
+	
+	var parent = get_parent()
+	if parent == null:
+		return
 
-	if _target_input.text.is_empty() or not _is_valid_target_id(_target_input.text):
+	var current_text = _target_input.get_value()
+	if current_text.is_empty() or not _is_valid_target_id(current_text):
 		_target_input.add_theme_stylebox_override("normal", _input_error_style)
-		if _target_error_alert == null:
-			var message = "Jump To Node #" + str(node_index) + " needs a valid Start ID"
-			if not _target_input.text.is_empty():
-				message = "Jump To Node #" + str(node_index) + " cannot find the Start ID '" \
-					+ _target_input.text + "'"
-			_target_error_alert = get_parent().alerts.show_alert(message, 0)
-		else:
-			get_parent().alerts.focus_alert(_target_error_alert)
+		if "alerts" in parent and parent.alerts != null:
+			if _target_error_alert == null:
+				var message = "Jump To Node #" + str(node_index) + " needs a valid Start ID"
+				if not current_text.is_empty():
+					message = "Jump To Node #" + str(node_index) + " cannot find the Start ID '" \
+						+ current_text + "'"
+				_target_error_alert = parent.alerts.show_alert(message, 0)
+			else:
+				parent.alerts.focus_alert(_target_error_alert)
 		_displaying_error = true
 	else:
 		_hide_alerts()
@@ -201,8 +210,9 @@ func _on_target_input_focus_exited() -> void:
 # Hide the displayed alerts
 func _hide_alerts() -> void:
 	_target_input.remove_theme_stylebox_override("normal")
-	if _target_error_alert:
-		get_parent().alerts.hide_alert(_target_error_alert)
+	var parent = get_parent()
+	if parent != null and "alerts" in parent and parent.alerts != null and _target_error_alert:
+		parent.alerts.hide_alert(_target_error_alert)
 	_target_error_alert = null
 	_displaying_error = false
 
@@ -214,8 +224,12 @@ func _on_node_deselected() -> void:
 
 ## Hide active error alert on node destroy.
 func _on_tree_exiting() -> void:
-	if get_parent() and _target_error_alert:
-		get_parent().alerts.hide_alert(_target_error_alert)
+	var parent = get_parent()
+	if parent != null:
+		if "alerts" in parent and parent.alerts != null and _target_error_alert:
+			parent.alerts.hide_alert(_target_error_alert)
+		if parent.has_signal("modified") and parent.modified.is_connected(_on_graph_modified):
+			parent.modified.disconnect(_on_graph_modified)
 
 
 #region === Handle Dialogue Selection ==========================================
@@ -232,14 +246,14 @@ func _load_dialogue(dialogue: Resource) -> void:
 		_clear_dialogue_field()
 		return
 	
-	# Show the character's display name and set the portrait dropdown
+	# Show the dialogue name and set it before refreshing its start IDs.
+	_dialogue_data = dialogue
 	_dialogue_button.disabled = false
 	_dialogue_button.text = path.get_file().get_basename().capitalize()
 	if _dialogue_button.pressed.is_connected(open_file_request.emit.bind(path)):
 		_dialogue_button.pressed.disconnect(open_file_request.emit.bind(path))
 	_dialogue_button.pressed.connect(open_file_request.emit.bind(path))
 	_refresh_target_options()
-	_dialogue_data = dialogue
 
 
 ## Set the dialogue resource picker
@@ -256,26 +270,26 @@ func _set_dialogue_picker() -> void:
 ## Handle when the jump to dialogue button is toggled
 func _on_jump_to_dialogue_toggled(toggled_on: bool) -> void:
 	_dialogue_container.visible = toggled_on
-	_on_target_input_focus_exited()
 	_refresh_target_options()
 	_on_resized()
 	modified.emit(true)
 	
 	# --- UndoRedo ----------------------------------------------------------
-	undo_redo.create_action("Toggle Jump To Dialogue")
-	undo_redo.add_do_method(_jump_to_dialogue_toggle, "set_pressed_no_signal", toggled_on)
-	undo_redo.add_undo_method(_jump_to_dialogue_toggle, "set_pressed_no_signal", not toggled_on)
-	
-	undo_redo.add_do_property(_dialogue_container, "visible", toggled_on)
-	undo_redo.add_undo_property(_dialogue_container, "visible", not toggled_on)
-	undo_redo.add_do_method(self, "_refresh_target_options")
-	undo_redo.add_undo_method(self, "_refresh_target_options")
-	undo_redo.add_do_method(self, "_on_resized")
-	undo_redo.add_undo_method(self, "_on_resized")
+	if undo_redo:
+		undo_redo.create_action("Toggle Jump To Dialogue")
+		undo_redo.add_do_method(_jump_to_dialogue_toggle, "set_pressed_no_signal", toggled_on)
+		undo_redo.add_undo_method(_jump_to_dialogue_toggle, "set_pressed_no_signal", not toggled_on)
+		
+		undo_redo.add_do_property(_dialogue_container, "visible", toggled_on)
+		undo_redo.add_undo_property(_dialogue_container, "visible", not toggled_on)
+		undo_redo.add_do_method(self, "_refresh_target_options")
+		undo_redo.add_undo_method(self, "_refresh_target_options")
+		undo_redo.add_do_method(self, "_on_resized")
+		undo_redo.add_undo_method(self, "_on_resized")
 
-	undo_redo.add_do_method(self, "emit_signal", "modified", true)
-	undo_redo.add_undo_method(self, "emit_signal", "modified", false)
-	undo_redo.commit_action(false)
+		undo_redo.add_do_method(self, "emit_signal", "modified", true)
+		undo_redo.add_undo_method(self, "emit_signal", "modified", false)
+		undo_redo.commit_action(false)
 	# -----------------------------------------------------------------------
 
 

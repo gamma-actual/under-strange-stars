@@ -100,6 +100,9 @@ oh never mind just a smudge on the screen ",
 }
 characters = {
 "FILLER": {
-"Chesa": 8417256546466403752
+"Chesa": {
+"path": "res://Chesa.tres",
+"uid": 8417256546466403752
+}
 }
 }

@@ -71,6 +71,9 @@ var _copied_names: Dictionary = {}
 ## Copied connections references
 var _copied_connections: Dictionary = {}
 
+## Reference to parent dialogue panel
+var dialogue_panel: Control
+
 ## Requested connection node
 var _request_node: String = ""
 ## Requested connection port
@@ -87,7 +90,11 @@ var undo_redo: EditorUndoRedoManager
 
 ## Last known graph view state
 var _last_zoom: float = 1.0
+var _last_show_grid: bool = true
 var _last_scroll_offset: Vector2 = Vector2.ZERO
+var _last_snapping_enabled: bool = true
+var _last_snapping_distance: int = 20
+var _last_minimap_enabled: bool = true
 
 
 func _init() -> void:
@@ -120,8 +127,7 @@ func _ready():
 	_set_node_actions_menu()
 	_set_add_node_menu()
 
-	_last_zoom = zoom
-	_last_scroll_offset = scroll_offset
+	_update_last_editor_state()
 	set_process(true)
 
 
@@ -132,10 +138,26 @@ func _input(_event):
 
 
 func _process(_delta: float) -> void:
-	if zoom != _last_zoom or scroll_offset != _last_scroll_offset:
-		_last_zoom = zoom
-		_last_scroll_offset = scroll_offset
+	if zoom != _last_zoom or show_grid != _last_show_grid \
+			or scroll_offset != _last_scroll_offset \
+			or snapping_enabled != _last_snapping_enabled \
+			or snapping_distance != _last_snapping_distance \
+			or minimap_enabled != _last_minimap_enabled:
+		_update_last_editor_state()
 		view_state_changed.emit(get_editor_state())
+
+
+## Returns the parent dialogue panel reference
+func _get_dialogue_panel() -> Control:
+	if dialogue_panel != null:
+		return dialogue_panel
+	var p = get_parent()
+	while p != null:
+		if p.has_method("has_copied_nodes"):
+			dialogue_panel = p
+			return p
+		p = p.get_parent()
+	return null
 
 
 #region === Editor State =======================================================
@@ -144,7 +166,11 @@ func _process(_delta: float) -> void:
 func get_editor_state() -> Dictionary:
 	return {
 		"zoom": zoom,
-		"scroll_offset": scroll_offset
+		"show_grid": show_grid,
+		"scroll_offset": scroll_offset,
+		"snapping_enabled": snapping_enabled,
+		"snapping_distance": snapping_distance,
+		"minimap_enabled": minimap_enabled,
 	}
 
 
@@ -152,8 +178,26 @@ func get_editor_state() -> Dictionary:
 func load_editor_state(editor_state: Dictionary) -> void:
 	if editor_state.has("zoom"):
 		zoom = editor_state["zoom"]
+	if editor_state.has("show_grid"):
+		show_grid = editor_state["show_grid"]
 	if editor_state.has("scroll_offset"):
 		scroll_offset = editor_state["scroll_offset"]
+	if editor_state.has("snapping_enabled"):
+		snapping_enabled = editor_state["snapping_enabled"]
+	if editor_state.has("snapping_distance"):
+		snapping_distance = editor_state["snapping_distance"]
+	if editor_state.has("minimap_enabled"):
+		minimap_enabled = editor_state["minimap_enabled"]
+
+
+## Update the last editor state
+func _update_last_editor_state() -> void:
+	_last_zoom = zoom
+	_last_show_grid = show_grid
+	_last_scroll_offset = scroll_offset
+	_last_snapping_enabled = snapping_enabled
+	_last_snapping_distance = snapping_distance
+	_last_minimap_enabled = minimap_enabled
 
 #endregion
 
@@ -167,6 +211,31 @@ func get_start_ids() -> Array:
 			if start_id != "" and not ids.has(start_id):
 				ids.append(start_id)
 	return ids
+
+
+## Returns the next available unique start_id in the graph
+func _get_next_available_start_id(base_id: String) -> String:
+	if base_id.is_empty():
+		base_id = "START"
+	var existing_ids = get_start_ids()
+	if not existing_ids.has(base_id):
+		return base_id
+	
+	var regex = RegEx.new()
+	regex.compile("^(.*)_(\\d+)$")
+	var match_res = regex.search(base_id)
+	var prefix = base_id
+	var counter = 1
+	if match_res:
+		prefix = match_res.get_string(1)
+		counter = match_res.get_string(2).to_int() + 1
+	
+	var new_id = prefix + "_" + str(counter)
+	while existing_ids.has(new_id):
+		counter += 1
+		new_id = prefix + "_" + str(counter)
+	
+	return new_id
 
 
 ## Increment the modified counter and emit the modified signal
@@ -236,79 +305,90 @@ func _new_node(node_type: String, node_index: int, node_offset: Vector2, add_to_
 
 ## Connect node signals
 func _connect_node_signals(node: SproutyDialogsBaseNode) -> void:
-	node.modified.connect(_on_modified)
-	node.dragged.connect(_on_node_dragged.bind(node))
+	if not node.modified.is_connected(_on_modified):
+		node.modified.connect(_on_modified)
+	
+	var dragged_callable = _on_node_dragged.bind(node)
+	if not node.dragged.is_connected(dragged_callable):
+		node.dragged.connect(dragged_callable)
 
 	# Connect text editor signals
-	if node.has_signal("open_text_editor"):
+	if node.has_signal("open_text_editor") and not node.open_text_editor.is_connected(open_text_editor.emit):
 		node.open_text_editor.connect(open_text_editor.emit)
-	if node.has_signal("update_text_editor"):
+	if node.has_signal("update_text_editor") and not node.update_text_editor.is_connected(update_text_editor.emit):
 		node.update_text_editor.connect(update_text_editor.emit)
 	
 	# Connect translation signals
 	if node.has_method("on_locales_changed") and \
-			not is_connected("locales_changed", node.on_locales_changed):
+			not locales_changed.is_connected(node.on_locales_changed):
 		locales_changed.connect(node.on_locales_changed)
 	if node.has_method("on_translation_enabled_changed") and \
-			not is_connected("translation_enabled_changed", node.on_translation_enabled_changed):
+			not translation_enabled_changed.is_connected(node.on_translation_enabled_changed):
 		translation_enabled_changed.connect(node.on_translation_enabled_changed)
 	
 	# Connect dialogue changed signal
 	if node.has_method("on_dialogue_changed") and \
-			not is_connected("dialogue_changed", node.on_dialogue_changed):
+			not dialogue_changed.is_connected(node.on_dialogue_changed):
 		dialogue_changed.connect(node.on_dialogue_changed)
 
 	# Connect character changed signal
 	if node.has_method("on_character_changed") and \
-			not is_connected("character_changed", node.on_character_changed):
+			not character_changed.is_connected(node.on_character_changed):
 		character_changed.connect(node.on_character_changed)
 
 	# Connect variables changed signal
 	if node.has_method("on_variables_changed") and \
-			not is_connected("variables_changed", node.on_variables_changed):
+			not variables_changed.is_connected(node.on_variables_changed):
 		variables_changed.connect(node.on_variables_changed)
 	
 	# Connect other signals
-	if node.has_signal("open_file_request"):
+	if node.has_signal("open_file_request") and not node.open_file_request.is_connected(open_file_request.emit):
 		node.open_file_request.connect(open_file_request.emit)
-	if node.has_signal("play_dialog_request"):
+	if node.has_signal("play_dialog_request") and not node.play_dialog_request.is_connected(play_dialog_request.emit):
 		node.play_dialog_request.connect(play_dialog_request.emit)
 
 
 ## Disconnect node signals
 func _disconnect_node_signals(node: SproutyDialogsBaseNode) -> void:
-	node.modified.disconnect(_on_modified)
-	node.dragged.disconnect(_on_node_dragged.bind(node))
+	for conn in node.modified.get_connections():
+		node.modified.disconnect(conn["callable"])
+	
+	for conn in node.dragged.get_connections():
+		node.dragged.disconnect(conn["callable"])
 
 	# Disconnect text editor signals
 	if node.has_signal("open_text_editor"):
-		node.open_text_editor.disconnect(open_text_editor.emit)
+		for conn in node.open_text_editor.get_connections():
+			node.open_text_editor.disconnect(conn["callable"])
 	if node.has_signal("update_text_editor"):
-		node.update_text_editor.disconnect(update_text_editor.emit)
+		for conn in node.update_text_editor.get_connections():
+			node.update_text_editor.disconnect(conn["callable"])
 	
 	# Disconnect translation signals
-	if node.has_method("on_locales_changed"):
+	if node.has_method("on_locales_changed") and locales_changed.is_connected(node.on_locales_changed):
 		locales_changed.disconnect(node.on_locales_changed)
-	if node.has_method("on_translation_enabled_changed"):
+	if node.has_method("on_translation_enabled_changed") and translation_enabled_changed.is_connected(node.on_translation_enabled_changed):
 		translation_enabled_changed.disconnect(node.on_translation_enabled_changed)
 	
 	# Disconnect dialogue changed signal
-	if node.has_method("on_dialogue_changed"):
+	if node.has_method("on_dialogue_changed") and dialogue_changed.is_connected(node.on_dialogue_changed):
 		dialogue_changed.disconnect(node.on_dialogue_changed)
 	
 	# Disconnect character changed signal
-	if node.has_method("on_character_changed"):
+	if node.has_method("on_character_changed") and character_changed.is_connected(node.on_character_changed):
 		character_changed.disconnect(node.on_character_changed)
 
 	# Disconnect variables changed signal
-	if node.has_method("on_variables_changed"):
+	if node.has_method("on_variables_changed") and variables_changed.is_connected(node.on_variables_changed):
 		variables_changed.disconnect(node.on_variables_changed)
 
 	# Disconnect other signals
 	if node.has_signal("open_file_request"):
-		node.open_file_request.disconnect(open_file_request.emit)
+		for conn in node.open_file_request.get_connections():
+			node.open_file_request.disconnect(conn["callable"])
 	if node.has_signal("play_dialog_request"):
-		node.play_dialog_request.disconnect(play_dialog_request.emit)
+		for conn in node.play_dialog_request.get_connections():
+			node.play_dialog_request.disconnect(conn["callable"])
 
 #endregion
 
@@ -348,6 +428,13 @@ func get_graph_data() -> Dictionary:
 		if child is SproutyDialogsBaseNode:
 			var start_id = child.get_start_id()
 
+			# Recompute the start node from incoming wires when the cached reference is stale
+			var resolved_start_node = child.start_node
+			if child.node_type != "start_node" and resolved_start_node == null:
+				resolved_start_node = _find_start_node_from_inputs(child)
+				if resolved_start_node != null:
+					start_id = resolved_start_node.get_start_id()
+
 			# Get dialogs and characters from dialogue nodes
 			if child.node_type == "dialogue_node":
 				dict.dialogs[child.get_dialog_translation_key()] = child.get_dialogs_text()
@@ -359,14 +446,13 @@ func get_graph_data() -> Dictionary:
 				
 				# Add character to the reference dictionary
 				if character != "" and not dict.characters[start_id].has(character):
-						dict.characters[start_id][character] = \
-							ResourceSaver.get_resource_id_for_path(child.get_character_path(), true)
+					var char_path: String = child.get_character_path()
+					dict.characters[start_id][character] = \
+							SproutyDialogsReferenceUtils.create_reference_from_path(char_path)
 			
 			# Get option dialogs from options nodes
 			if child.node_type == "options_node":
-				var options = child.get_options_text()
-				for option in options:
-					dict.dialogs.merge(option)
+				dict.dialogs.merge(child.get_options_text())
 			
 			# Start nodes define dialogs trees
 			if child.node_type == "start_node":
@@ -374,7 +460,7 @@ func get_graph_data() -> Dictionary:
 					dict.nodes_data[start_id] = {}
 				dict.nodes_data[start_id].merge(child.get_data())
 			# Nodes without connection do not have a dialog tree associated
-			elif child.start_node == null:
+			elif resolved_start_node == null:
 				if not dict.nodes_data.has("unplugged_nodes"):
 					dict.nodes_data["unplugged_nodes"] = {}
 				dict.nodes_data["unplugged_nodes"].merge(child.get_data())
@@ -428,7 +514,7 @@ func _load_dialogue_node_data(node: SproutyDialogsBaseNode, dialogue_id: String,
 	if not dialogs.has(node_data["dialog_key"]):
 		# Print error if no dialog is found for the dialogue node
 		push_warning("[Sprouty Dialogs] No dialogue found for Dialogue Node #" + str(node_data["node_index"]) \
-			+ " in the CSV file: " + ResourceUID.get_id_path(data.csv_file_uid) \
+			+ " in the CSV file:\n" + SproutyDialogsReferenceUtils.get_reference_path(data.csv_file) \
 			+ ". Check that the key '" + node_data["dialog_key"] \
 			+ "' exists in the CSV translation file and that it is the correct CSV file." \
 			+ (" Loading '" + node_data["dialog_key"] + "' dialogue from '" \
@@ -445,10 +531,12 @@ func _load_dialogue_node_data(node: SproutyDialogsBaseNode, dialogue_id: String,
 	
 	# Load character if exists
 	var character_name = node_data["character"]
-	if character_name != "" and data.characters.has(dialogue_id):
-		var character_uid = data.characters[dialogue_id][character_name]
-		if SproutyDialogsFileUtils.check_valid_uid_path(character_uid):
-			node.load_character(ResourceUID.get_id_path(character_uid))
+	if character_name != "" and data.characters.has(dialogue_id) \
+			and data.characters[dialogue_id].has(character_name):
+		var char_resource = SproutyDialogsFileUtils.load_character_reference(
+				character_name, data.characters[dialogue_id][character_name])
+		if char_resource:
+			node.load_character(char_resource.resource_path)
 			node.load_portrait(node_data["portrait"])
 
 
@@ -465,7 +553,7 @@ func _load_options_node_data(node: SproutyDialogsBaseNode, dialogue_id: String,
 			push_warning("[Sprouty Dialogs] No dialogue found for Option #" \
 				+ str(int(option_key.split("_")[ - 1]) + 1) + " of Option Node #" \
 				+ str(node_data["node_index"]) + " in the CSV file:\n" \
-				+ ResourceUID.get_id_path(data.csv_file_uid) \
+				+ SproutyDialogsReferenceUtils.get_reference_path(data.csv_file) \
 				+ ". Check that the key '" + option_key \
 				+ "' exists in the CSV translation file and that it is the correct CSV file." \
 				+ (" Loading '" + option_key + "' dialogue from '" \
@@ -564,6 +652,8 @@ func _add_new_node(node_type: String) -> void:
 
 ## Delete a node from graph
 func delete_node(node: GraphNode, from_request: bool = false) -> void:
+	if node == null or node.get_parent() != self:
+		return
 	var node_connections = get_node_connections(node.name, true)
 	for connection in node_connections: # Disconnect all connections
 		disconnect_node(connection["from_node"], connection["from_port"],
@@ -618,7 +708,7 @@ func _on_delete_nodes_request(nodes: Array) -> void:
 
 
 ## Create a copy of a node from the graph
-func _copy_node(node: GraphNode) -> GraphNode:
+func _copy_node(node: GraphNode, target_connections: Dictionary, target_nodes: Dictionary, target_names: Dictionary) -> GraphNode:
 	var new_node = _new_node(
 		node.node_type,
 		_get_next_available_index(node.node_type),
@@ -626,11 +716,12 @@ func _copy_node(node: GraphNode) -> GraphNode:
 		false # Do not add to count here, it will be added later
 	)
 	new_node.set_data(node.get_data()[node.name.to_snake_case()])
-	remove_child(new_node)
+	new_node.set_meta("is_clipboard_copy", true)
+	new_node.set_meta("original_name", node.name)
 
-	_copied_connections[new_node.name] = get_node_connections(node.name)
-	_copied_nodes[new_node.name] = node # Store the copied node reference
-	_copied_names[node.name] = new_node.name # Store the copied name reference
+	target_connections[node.name] = get_node_connections(node.name)
+	target_nodes[node.name] = node # Store the copied node reference
+	target_names[node.name] = node.name # Store the copied name reference
 	
 	match node.node_type:
 		"dialogue_node":
@@ -640,6 +731,8 @@ func _copy_node(node: GraphNode) -> GraphNode:
 		"options_node":
 			new_node.load_options_text(node.get_options_text())
 	
+	_disconnect_node_signals(new_node)
+	remove_child(new_node)
 	return new_node
 
 
@@ -648,17 +741,42 @@ func _on_duplicate_nodes() -> void:
 	if _selected_nodes.size() == 0:
 		return
 	var _duplicate_nodes = _selected_nodes.duplicate()
+	var local_connections := {}
+	var local_nodes := {}
+	var local_names := {}
+
 	undo_redo.create_action("Duplicate Node(s)")
 
+	var new_nodes: Array[GraphNode] = []
+
 	for node in _duplicate_nodes:
-		var new_index = _get_next_available_index(node.node_type)
-		var new_node = _copy_node(node)
+		var new_node = _copy_node(node, local_connections, local_nodes, local_names)
+		
+		var orig_name = new_node.get_meta("original_name", node.name)
+		var new_index = _get_next_available_index(new_node.node_type)
 		new_node.node_index = new_index
-		new_node.name = node.node_type + "_" + str(new_index)
+		new_node.name = new_node.node_type + "_" + str(new_index)
 		new_node.title = new_node.title.split("#")[0] + "#" + str(new_index)
 		_rename_if_exists(new_node)
 		new_node.position_offset += Vector2(20, 20)
+
+		local_names[orig_name] = new_node.name
+
+		if new_node.has_meta("is_clipboard_copy"):
+			new_node.remove_meta("is_clipboard_copy")
+
+		if new_node.node_type == "start_node":
+			var unique_id = _get_next_available_start_id(new_node.get_start_id())
+			if new_node.has_method("set_start_id"):
+				new_node.set_start_id(unique_id)
+
+		_disconnect_node_signals(new_node)
+		_connect_node_signals(new_node)
+		new_node.undo_redo = undo_redo
+
 		add_child(new_node, true)
+		new_nodes.append(new_node)
+
 		new_node.selected = true
 		node.selected = false
 
@@ -666,15 +784,20 @@ func _on_duplicate_nodes() -> void:
 		undo_redo.add_do_method(self, "add_child", new_node)
 		undo_redo.add_do_reference(new_node)
 		undo_redo.add_undo_method(self, "remove_child", new_node)
-		undo_redo.add_undo_method(self, "_deselect_all_nodes")
 		# ---------------------------------------------------------------
 	
-	_reconnect_nodes_copy()
-	_copied_nodes.clear()
-	_nodes_copy.clear()
+	_reconnect_nodes_copy(local_connections, local_names)
+
+	for node in _duplicate_nodes:
+		_update_connections_start_node(node)
+
+	for node in new_nodes:
+		_update_connections_start_node(node)
+
 	_on_modified(true)
 
 	# --- UndoRedo ------------------------------------------------------
+	undo_redo.add_undo_method(self, "_deselect_all_nodes")
 	undo_redo.add_do_method(self, "_on_modified", true)
 	undo_redo.add_undo_method(self, "_on_modified", false)
 	undo_redo.commit_action(false)
@@ -683,26 +806,47 @@ func _on_duplicate_nodes() -> void:
 
 ## Copy selected nodes
 func _on_copy_nodes() -> void:
-	_copied_connections.clear()
-	_copied_names.clear()
-	_copied_nodes.clear()
-	_nodes_copy.clear()
+	var dp = _get_dialogue_panel()
+	var target_connections: Dictionary
+	var target_nodes: Dictionary
+	var target_names: Dictionary
+	if dp != null:
+		dp.clear_clipboard()
+		target_connections = dp._copied_connections
+		target_nodes = dp._copied_nodes
+		target_names = dp._copied_names
+	else:
+		_copied_connections.clear()
+		_copied_names.clear()
+		_copied_nodes.clear()
+		_nodes_copy.clear()
+		target_connections = _copied_connections
+		target_nodes = _copied_nodes
+		target_names = _copied_names
 
 	if _selected_nodes.size() == 0:
 		return
 	for node in _selected_nodes:
-		var new_node = _copy_node(node)
-		_nodes_copy.append(new_node)
+		var new_node = _copy_node(node, target_connections, target_nodes, target_names)
+		if dp != null:
+			dp._nodes_copy.append(new_node)
+		else:
+			_nodes_copy.append(new_node)
 	
-	paste_selection_changed.emit(_nodes_copy.size() > 0)
+	var has_copy = (dp._nodes_copy.size() > 0) if dp != null else (_nodes_copy.size() > 0)
+	paste_selection_changed.emit(has_copy)
 
 
 ## Cut selected nodes
 func _on_cut_nodes() -> void:
-	_copied_connections.clear()
-	_copied_names.clear()
-	_copied_nodes.clear()
-	_nodes_copy.clear()
+	var dp = _get_dialogue_panel()
+	if dp != null:
+		dp.clear_clipboard()
+	else:
+		_copied_connections.clear()
+		_copied_names.clear()
+		_copied_nodes.clear()
+		_nodes_copy.clear()
 	
 	if _selected_nodes.size() == 0:
 		return
@@ -710,10 +854,18 @@ func _on_cut_nodes() -> void:
 	undo_redo.create_action("Cut Node(s)")
 
 	for node in _selected_nodes:
-		_copied_connections[node.name] = get_node_connections(node.name)
-		_copied_names[node.name] = node.name
-		_copied_nodes[node.name] = node
-		_nodes_copy.append(node)
+		node.set_meta("original_name", node.name)
+		if dp != null:
+			dp._copied_connections[node.name] = get_node_connections(node.name)
+			dp._copied_names[node.name] = node.name
+			dp._copied_nodes[node.name] = node
+			dp._nodes_copy.append(node)
+		else:
+			_copied_connections[node.name] = get_node_connections(node.name)
+			_copied_names[node.name] = node.name
+			_copied_nodes[node.name] = node
+			_nodes_copy.append(node)
+		
 		remove_child(node)
 
 		# --- UndoRedo -------------------------------------------------
@@ -725,7 +877,8 @@ func _on_cut_nodes() -> void:
 	_selected_nodes.clear()
 	_on_modified(true)
 
-	paste_selection_changed.emit(_nodes_copy.size() > 0)
+	var has_copy = (dp._nodes_copy.size() > 0) if dp != null else (_nodes_copy.size() > 0)
+	paste_selection_changed.emit(has_copy)
 
 	# --- UndoRedo ------------------------------------------------------
 	undo_redo.add_do_method(self, "_on_modified", true)
@@ -736,30 +889,52 @@ func _on_cut_nodes() -> void:
 
 ## Paste copied nodes
 func _on_paste_nodes() -> void:
-	if _nodes_copy.size() == 0:
+	var dp = _get_dialogue_panel()
+	var nodes_copy: Array[GraphNode] = dp._nodes_copy if dp != null else _nodes_copy
+	var copied_connections: Dictionary = dp._copied_connections if dp != null else _copied_connections
+	var copied_nodes: Dictionary = dp._copied_nodes if dp != null else _copied_nodes
+	var copied_names: Dictionary = dp._copied_names if dp != null else _copied_names
+
+	if nodes_copy.size() == 0:
 		return
 	
 	# Get the center point of the nodes
 	var center_pos = Vector2.ZERO
-	for node in _nodes_copy:
+	for node in nodes_copy:
 		center_pos += node.position_offset
-	center_pos /= _nodes_copy.size()
+	center_pos /= nodes_copy.size()
 	
 	undo_redo.create_action("Paste Node(s)")
 
-	for node in _nodes_copy:
+	for node in nodes_copy:
 		node.position_offset -= Vector2(node.size.x / 2, node.size.y / 2)
 		node.position_offset -= center_pos # Center the nodes
 		node.position_offset += ((get_local_mouse_position() + scroll_offset) / zoom)
 
-		if _copied_nodes[node.name]: # Deselect original nodes
-			_copied_nodes[node.name].selected = false
+		var orig_name = node.get_meta("original_name", node.name)
+		if copied_nodes.has(orig_name) and is_instance_valid(copied_nodes[orig_name]): # Deselect original nodes
+			copied_nodes[orig_name].selected = false
 		
 		var new_index = _get_next_available_index(node.node_type)
 		node.node_index = new_index
 		node.name = node.node_type + "_" + str(new_index)
 		node.title = node.title.split("#")[0] + "#" + str(new_index)
 		_rename_if_exists(node)
+
+		copied_names[orig_name] = node.name
+
+		if node.has_meta("is_clipboard_copy"):
+			node.remove_meta("is_clipboard_copy")
+
+		if node.node_type == "start_node":
+			var unique_id = _get_next_available_start_id(node.get_start_id())
+			if node.has_method("set_start_id"):
+				node.set_start_id(unique_id)
+
+		_disconnect_node_signals(node)
+		_connect_node_signals(node)
+		node.undo_redo = undo_redo
+
 		add_child(node, true)
 		node.selected = true
 
@@ -767,19 +942,27 @@ func _on_paste_nodes() -> void:
 		undo_redo.add_do_method(self, "add_child", node)
 		undo_redo.add_do_reference(node)
 		undo_redo.add_undo_method(self, "remove_child", node)
-		undo_redo.add_undo_method(self, "_deselect_all_nodes")
 		# ---------------------------------------------------------------
 	
-	_reconnect_nodes_copy()
-	_copied_connections.clear()
-	_copied_names.clear()
-	_copied_nodes.clear()
-	_nodes_copy.clear()
+	_reconnect_nodes_copy(copied_connections, copied_names)
+
+	for node in nodes_copy:
+		_update_connections_start_node(node)
+
+	if dp != null:
+		dp.clear_clipboard()
+	else:
+		_copied_connections.clear()
+		_copied_names.clear()
+		_copied_nodes.clear()
+		_nodes_copy.clear()
+
 	_on_modified(true)
 
 	paste_selection_changed.emit(false)
 
 	# --- UndoRedo ------------------------------------------------------
+	undo_redo.add_undo_method(self, "_deselect_all_nodes")
 	undo_redo.add_do_method(self, "_on_modified", true)
 	undo_redo.add_undo_method(self, "_on_modified", false)
 	undo_redo.commit_action(false)
@@ -796,13 +979,19 @@ func _rename_if_exists(node: GraphNode) -> void:
 
 
 ## Reconnect nodes after a paste operation
-func _reconnect_nodes_copy() -> void:
-	for node in _copied_connections:
-		for connection in _copied_connections[node]:
-			if _copied_names.has(connection["to_node"]):
-				connect_node(_copied_names[connection["from_node"]], connection["from_port"],
-					_copied_names[connection["to_node"]], connection["to_port"])
-	_copied_connections.clear()
+func _reconnect_nodes_copy(connections_dict: Dictionary, names_dict: Dictionary) -> void:
+	for orig_node_name in connections_dict:
+		for connection in connections_dict[orig_node_name]:
+			var from_orig = connection["from_node"]
+			var to_orig = connection["to_node"]
+			if names_dict.has(from_orig) and names_dict.has(to_orig):
+				var from_new = names_dict[from_orig]
+				var to_new = names_dict[to_orig]
+				connect_node(from_new, connection["from_port"], to_new, connection["to_port"])
+				if undo_redo != null:
+					undo_redo.add_do_method(self, "connect_node", from_new, connection["from_port"], to_new, connection["to_port"])
+					undo_redo.add_undo_method(self, "disconnect_node", from_new, connection["from_port"], to_new, connection["to_port"])
+	connections_dict.clear()
 
 
 ## Called when a node is dragged or moved in the graph
@@ -896,6 +1085,18 @@ func disconnect_node_on_port(node: String, port: int, as_action: bool = false) -
 	for connection in port_connections:
 		var next_node = get_node_or_null(NodePath(connection["to_node"]))
 		var from_node = get_node(NodePath(connection["from_node"]))
+		var remaining_input_node: SproutyDialogsBaseNode = null
+		var remaining_start_node = null
+		
+		if next_node != null:
+			var input_connections = get_node_connections(connection["to_node"], false, false)
+			for input_connection in input_connections:
+				if input_connection["from_node"] == connection["from_node"] and input_connection["from_port"] == connection["from_port"]:
+					continue
+				remaining_input_node = get_node_or_null(NodePath(input_connection["from_node"]))
+				if remaining_input_node != null:
+					remaining_start_node = remaining_input_node.start_node
+					break
 		
 		connection_data[connection["to_node"]] = {
 			"next_node": next_node,
@@ -903,7 +1104,10 @@ func disconnect_node_on_port(node: String, port: int, as_action: bool = false) -
 			"prev_next_start_node": next_node.start_node if next_node != null else null,
 			"prev_from_to_dialog": from_node.to_dialog if from_node != null else "",
 			"next_start_id": next_node.get_start_id() if next_node != null else "",
-			"same_start_node": (next_node != null and from_node != null and next_node.start_node == from_node.start_node)
+			"same_start_node": (next_node != null and from_node != null and next_node.start_node == from_node.start_node),
+			"remaining_input_node": remaining_input_node,
+			"remaining_start_node": remaining_start_node,
+			"has_other_input": remaining_input_node != null
 		}
 
 	# Disconnect all connections from the port
@@ -914,12 +1118,21 @@ func disconnect_node_on_port(node: String, port: int, as_action: bool = false) -
 		var next_node = data["next_node"]
 		var from_node = data["from_node"]
 		
-		# If the disconnected node has the same start node, remove the reference
-		if data["same_start_node"]:
+		if next_node == null:
+			continue
+		
+		# If another input remains, keep the same start node if it belongs to the same dialog tree,
+		# otherwise rebind it to the remaining input's start node. If there is no other input and
+		# this disconnected connection was the one owning the same start node, clear it.
+		if data["has_other_input"]:
+			if data["remaining_start_node"] != next_node.start_node:
+				next_node.start_node = data["remaining_start_node"]
+			_update_connections_start_node(next_node)
+		elif data["same_start_node"]:
 			next_node.start_node = null
 			_update_connections_start_node(next_node)
 		# If the disconnected node belongs to other dialog tree, remove the reference to the dialog tree
-		elif next_node != null and from_node.to_dialog == data["next_start_id"]:
+		elif from_node != null and from_node.to_dialog == data["next_start_id"]:
 			from_node.to_dialog = ""
 	
 	if not as_action:
@@ -941,14 +1154,20 @@ func disconnect_node_on_port(node: String, port: int, as_action: bool = false) -
 		undo_redo.add_undo_method(self, "connect_node", connection["from_node"],
 			connection["from_port"], connection["to_node"], connection["to_port"])
 		
-		# If the disconnected node has the same start node, update the start node reference
-		if data["same_start_node"]:
-			undo_redo.add_do_property(next_node, "start_node", null)
-			undo_redo.add_undo_property(next_node, "start_node", data["prev_next_start_node"])
-			undo_redo.add_do_method(self, "_update_connections_start_node", next_node)
-			undo_redo.add_undo_method(self, "_update_connections_start_node", next_node)
+		if next_node != null:
+			if data["has_other_input"]:
+				if data["remaining_start_node"] != data["prev_next_start_node"]:
+					undo_redo.add_do_property(next_node, "start_node", data["remaining_start_node"])
+					undo_redo.add_undo_property(next_node, "start_node", data["prev_next_start_node"])
+					undo_redo.add_do_method(self, "_update_connections_start_node", next_node)
+					undo_redo.add_undo_method(self, "_update_connections_start_node", next_node)
+			elif data["same_start_node"]:
+				undo_redo.add_do_property(next_node, "start_node", null)
+				undo_redo.add_undo_property(next_node, "start_node", data["prev_next_start_node"])
+				undo_redo.add_do_method(self, "_update_connections_start_node", next_node)
+				undo_redo.add_undo_method(self, "_update_connections_start_node", next_node)
 		# If the disconnected node belongs to other dialog tree, update the reference to the dialog tree
-		elif next_node != null and from_node.to_dialog == data["next_start_id"]:
+		elif from_node != null and from_node.to_dialog == data["next_start_id"]:
 			undo_redo.add_do_property(from_node, "to_dialog", "")
 			undo_redo.add_undo_property(from_node, "to_dialog", data["prev_from_to_dialog"])
 	
@@ -1065,16 +1284,41 @@ func _on_connection_request(from_node: String, from_port: int, to_node: String, 
 	# --------------------------------------------------------------------------
 
 
+## Follow incoming connections backwards to find the actual start node for this branch.
+func _find_start_node_from_inputs(node: SproutyDialogsBaseNode, visited: Dictionary = {}) -> SproutyDialogsBaseNode:
+	if node == null or visited.has(node.name):
+		return null
+	visited[node.name] = true
+	
+	if node.node_type == "start_node":
+		return node
+	
+	for connection in get_node_connections(node.name, false, false):
+		var prev_node = get_node_or_null(NodePath(connection["from_node"]))
+		if prev_node == null:
+			continue
+		var start_node = _find_start_node_from_inputs(prev_node, visited)
+		if start_node != null:
+			return start_node
+	
+	return null
+
+
 ## Update connected nodes with the new start node
 func _update_connections_start_node(node: SproutyDialogsBaseNode, visited: Dictionary = {}) -> void:
-	if visited.has(node.name):
+	if node == null or visited.has(node.name):
 		return
 	visited[node.name] = true
+	
+	if node.node_type == "start_node":
+		node.start_node = node
+	else:
+		node.start_node = _find_start_node_from_inputs(node, {})
+	
 	var connections = node.get_output_connections()
 	for node_name in connections:
 		var next_node = get_node_or_null(node_name)
 		if next_node != null and not visited.has(next_node.name):
-			next_node.start_node = node.start_node
 			_update_connections_start_node(next_node, visited)
 
 
@@ -1158,16 +1402,19 @@ func _on_add_node_menu_selected(id: int) -> void:
 
 ## Show add node pop-up menu on right click
 func _on_right_click(pos: Vector2) -> void:
+	var dp = _get_dialogue_panel()
+	var has_copy = dp.has_copied_nodes() if dp != null else (_nodes_copy.size() > 0)
+
 	# Show node actions menu if nodes are selected
 	if _selected_nodes.size() > 0:
-		if _nodes_copy.size() > 0:
+		if has_copy:
 			_set_node_actions_menu(true, true)
 			_show_popup_menu(_node_actions_menu, pos)
 		else:
 			_set_node_actions_menu(true, false)
 			_show_popup_menu(_node_actions_menu, pos)
 	# Show only paste option if nodes are copied but no nodes are selected
-	elif _nodes_copy.size() > 0:
+	elif has_copy:
 		_set_node_actions_menu(false, true)
 		_show_popup_menu(_node_actions_menu, pos)
 	else: # Show add node menu if no nodes are selected
